@@ -7,10 +7,10 @@
 - [x] Phase 1 friendly layer (tutorial, simple/advanced, tooltips, glossary, explainer, loading, errors, quality, a11y, touch, settings, Ctrl+K)
 - [x] Phase 2: timeline, undo/redo, saves/JSON/copy-link, camera paths + WebM, photo mode
 - [x] Phase 3 science views (graphs, fate, CMB-from-box, GW, lensing, HR, exoplanets, collision, powers of ten)
-- [ ] Phase 4 game & learning
+- [x] Phase 4 game & learning (achievements, coach, daily, learn, classroom, script console + docs/SCENARIOS.md)
 - [ ] Phase 5 content & sharing
 - [ ] Phase 6 reach (i18n Hindi, WebXR, perf, WebGPU flag)
 - [ ] Phase 7 docs + regression + merge to main
 - [ ] Polish loops + extras
 
-NEXT STEP: Phase 4 in src/v2/phase4.ts (mission hints + 3 difficulties + score history, 20+ achievements via v2.track, daily challenge + share card, 8 lessons with quizzes, classroom link, scenario JSON + script console + docs/SCENARIOS.md).
+NEXT STEP: Phase 5 in src/v2/phase5.ts (16-preset Universe Museum, 4-universe multiverse with synced time, video/GIF recording of the view, procedural music with volume/mute, PWA manifest + service worker + icons).

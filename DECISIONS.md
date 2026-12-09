@@ -47,3 +47,10 @@
 - v2/P3: the fate selector rebuilds the simulation with w or negative Λ (consistent from the Big Bang) instead of changing live; Big Rip destruction times use Caldwell et al. 2003, outside the simulation's resolution.
 - v2/P3: lensing uses its own WebGL context, created only while the panel is open and disposed on close.
 - v2/P3: galaxy collision is restricted N-body (test particles + 2 softened cores), labelled; no dynamical friction.
+- v2/P4: mission hints, difficulty and history live in a separate "Mission coach" overlay that reads each mission's existing score element (MutationObserver). The v1 mission panels are unchanged; v1's best-score storage is kept as is.
+- v2/P4: difficulty sets the pass mark (60/80/92) and the hint penalty (0/5/10); Hard allows 1 hint. "Hard Science" requires passing on Hard with no hints.
+- v2/P4: 32 achievements are stored in localStorage; panel opens are counted with a MutationObserver on #panels, so no v1 code changes.
+- v2/P4: daily challenge = seed and goal from the local date (age, clumpiness or halo count), measured from the user's own run; shared by copied text or a PNG card (nothing uploaded).
+- v2/P4: the script console runs a small whitelisted command language (no eval). Scenarios are JSON validated by parseScenario. Documented in docs/SCENARIOS.md.
+- v2/P4: classroom config travels in ?class=<base64url JSON> (query, not hash), so the v1 hash seed format is untouched. Locks wrap app.live/rebuild only when a class link is open.
+- v2/P4: lessons were written in English and Hindi now (Phase 6 needs Hindi lessons), with identical answer keys (tested).

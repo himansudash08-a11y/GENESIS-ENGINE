@@ -137,3 +137,28 @@ body.v2-photo #topbar, body.v2-photo #hud, body.v2-photo #panels, body.v2-photo 
 #v2-pow-illus-tag { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--toolbar-h, 48px) + 50px); z-index: 31;
   background: rgba(8, 12, 24, 0.9); padding: 6px 10px; border-radius: 8px; font-size: 13px; color: #ffd166; }
 body.v2-photo #v2-pow, body.v2-photo #v2-pow-illus-tag { display: none; }
+
+/* ---- Phase 4 game & learning ---- */
+.ok { color: #6dff9e; } .bad { color: #ff8a8a; }
+.v2-ach-toast { position: fixed; right: 16px; bottom: 90px; z-index: 60; display: flex; gap: 10px; align-items: center;
+  background: linear-gradient(135deg, #1b2440, #2a1b40); border: 1px solid #ffd166; border-radius: 12px; padding: 10px 14px;
+  color: #fff; box-shadow: 0 8px 30px #0008; animation: v2-pop 0.35s ease-out; }
+.v2-ach-toast .ico { font-size: 28px; } .v2-ach-toast small { display: block; color: #ffd166; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+@keyframes v2-pop { from { transform: translateY(20px) scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+body.v2-reduced .v2-ach-toast { animation: none; }
+.v2-ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.v2-ach { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px solid #222b44; opacity: 0.55; }
+.v2-ach.on { opacity: 1; border-color: #ffd16677; background: #ffd16610; }
+.v2-ach .ico { font-size: 22px; } .v2-ach b { display: block; font-size: 13px; } .v2-ach small { color: var(--mut, #8fa0c0); font-size: 11px; }
+#v2-coach { position: fixed; left: 12px; bottom: 90px; width: 300px; z-index: 25; background: rgba(8, 12, 24, 0.94);
+  border: 1px solid #2a3550; border-radius: 10px; padding: 10px 12px; color: #dfe7f7; font-size: 13px; max-height: 50vh; overflow: auto; }
+#v2-coach h3 { margin: 0 0 6px; font-size: 14px; }
+.coach-score b { font-size: 22px; color: #66e0ff; }
+.coach-hints { padding-left: 18px; margin: 6px 0; } .coach-hints li { margin: 4px 0; color: #ffe2a8; }
+.v2-share { white-space: pre-wrap; background: #0b1020; border: 1px solid #222b44; border-radius: 6px; padding: 8px; font-size: 12px; }
+.v2-lessons { padding-left: 20px; } .v2-lessons li { margin: 6px 0; }
+.v2-quiz fieldset { border: 1px solid #222b44; border-radius: 8px; margin: 8px 0; padding: 6px 10px; }
+.v2-quiz legend { font-weight: 600; padding: 0 4px; }
+.v2-quiz label { display: block; padding: 3px 0; cursor: pointer; }
+.v2-log { background: #05070f; border: 1px solid #222b44; border-radius: 6px; padding: 6px 8px; font: 12px ui-monospace, monospace; max-height: 180px; overflow: auto; margin-top: 6px; }
+body.v2-photo #v2-coach, body.v2-photo .v2-ach-toast { display: none; }
