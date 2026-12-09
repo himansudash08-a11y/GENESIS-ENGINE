@@ -77,7 +77,7 @@ export function installV2(app: App, legacyIn: Omit<Legacy, 'universe'>, firstVis
     ['“What am I looking at?” on/off', 'explain', () => settings.set('showExplainer', !settings.get('showExplainer'))],
   ];
   legacyCmds.forEach(([label, kw, run, key], i) => v2.addCommand({ id: 'legacy.' + i, label, cat: /panel|Lab|menu|Mission|Silence|Tools|viewer|Gallery|help|Settings|Glossary|Multiverse/.test(label) ? 'panel' : /mode|palette|contrast|motion|Hindi|English|on\/off/.test(label) ? 'setting' : 'action', keywords: kw, key, run }));
-  v2.explore({ id: 'glossary', icon: '📖', label: () => t('gl.title'), group: 'Learn', open: () => gloss.open() });
+  v2.explore({ id: 'glossary', icon: '📖', label: () => t('gl.title'), group: 'Play & learn', open: () => gloss.open() });
   v2.explore({ id: 'settings', icon: '⚙', label: () => t('set.title'), group: 'App', open: () => settingsP.show() });
 
   // touch: double-tap the view to play/pause

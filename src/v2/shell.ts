@@ -100,7 +100,11 @@ export function tooltips() {
     tip.style.top = (r.bottom + 6 + 60 > innerHeight ? r.top - (tip.offsetHeight || 40) - 6 : r.bottom + 6) + 'px';
   };
   const isControl = (n: EventTarget | null): n is HTMLElement => n instanceof HTMLElement && /^(BUTTON|INPUT|SELECT)$/.test(n.tagName);
-  document.addEventListener('focusin', (e) => { if (isControl(e.target) && (e.target as HTMLElement).matches(':focus-visible')) place(e.target); });
+  // polish: show focus tooltips only while the user is navigating by keyboard (not when a panel moves focus on open)
+  let kbd = false;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key.startsWith('Arrow')) kbd = true; }, true);
+  document.addEventListener('pointerdown', () => (kbd = false), true);
+  document.addEventListener('focusin', (e) => { if (kbd && isControl(e.target) && (e.target as HTMLElement).matches(':focus-visible')) place(e.target); });
   document.addEventListener('focusout', () => (tip.hidden = true));
   // mouse: only for controls that have no native title (avoids double tooltips)
   document.addEventListener('mouseover', (e) => {
@@ -164,7 +168,10 @@ export function exploreMenu(v2: V2) {
   const items: { id: string; icon: string; label: () => string; group: string; open: () => void }[] = [];
   const render = () => {
     box.innerHTML = '';
-    const groups = [...new Set(items.map((i) => i.group))];
+    // polish: most-used groups first, app plumbing last; unknown groups keep their order after these
+    const ORDER = ['Science views', 'Play & learn', 'Content & sharing', 'Time & state', 'App'];
+    const rank = (g: string) => { const i = ORDER.indexOf(g); return i < 0 ? ORDER.length - 0.5 : i; };
+    const groups = [...new Set(items.map((i) => i.group))].sort((a, b) => rank(a) - rank(b));
     for (const g of groups) {
       box.append(el('h4', {}, g));
       const grid = el('div', { class: 'explore-grid' });

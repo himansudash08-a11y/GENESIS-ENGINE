@@ -59,7 +59,7 @@ body.v2-left-open #v2-explainer { left: 350px; }
 .tl-track { position: relative; flex: 1; height: 6px; background: linear-gradient(90deg, #3b1f6b, #22417a 35%, #2f6c7a 60%, #9a6b2a 85%, #44244a); border-radius: 3px; margin: 0 14px; }
 .tl-now { position: absolute; top: -5px; width: 3px; height: 16px; background: #fff; border-radius: 2px; box-shadow: 0 0 8px #fff; transition: left .2s linear; }
 .tl-ep { position: absolute; top: -9px; transform: translateX(-50%); background: #0b1226; border: 1px solid #45557f; color: var(--fg); font-size: 10.5px; padding: 1px 6px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
-.tl-ep.out { border-style: dashed; color: var(--mut); }
+.tl-ep.out { border-style: dashed; color: var(--mut); top: 10px; } /* polish: out-of-sim epochs on their own row below the bar, so labels never collide */
 .tl-ep:hover, .tl-ep:focus-visible { border-color: var(--acc); }
 .tl-card { position: fixed; z-index: 30; bottom: 96px; left: 50%; transform: translateX(-50%); width: min(520px, 92vw); background: #0a1024f5; border: 1px solid var(--acc); border-radius: 10px; padding: 12px 14px; }
 

@@ -69,3 +69,4 @@
 - v2/P6: the Phase 6 screenshot showed the HUD Play label untranslated: a TreeWalker skips its root text node. Fixed; the one-retry screenshot budget was already used, so it is verified by reasoning plus build.
 - Owner asked to keep the app in English: language always defaults to English on load (saved Hindi choice ignored; Hindi only via Settings for that visit or ?lang=hi); 'more languages' extra dropped.
 - v2/P7: regression pass also runs the fingerprint tests against main's own code (git worktree); identical hashes on both branches.
+- v2 polish 1 (visual): out-of-simulation timeline epochs moved to a row below the bar (labels collided); focus tooltips only during keyboard navigation (one showed on load); Explore groups ordered by importance, glossary moved into 'Play & learn'.
