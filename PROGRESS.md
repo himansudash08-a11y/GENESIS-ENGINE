@@ -13,4 +13,4 @@
 - [ ] Phase 7 docs + regression + merge to main
 - [ ] Polish loops + extras
 
-NEXT STEP: implement src/v2/phase2.ts (installPhase2 is a stub).
+NEXT STEP: implement src/v2/phase3.ts (science views: graphs, DE fate, CMB+Cl plot, GW chirp, BH lensing, HR lab, exoplanets, collision lab, powers of ten). Pure math in src/v2/science/*.ts with tests.
