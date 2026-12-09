@@ -9,8 +9,8 @@
 - [x] Phase 3 science views (graphs, fate, CMB-from-box, GW, lensing, HR, exoplanets, collision, powers of ten)
 - [x] Phase 4 game & learning (achievements, coach, daily, learn, classroom, script console + docs/SCENARIOS.md)
 - [x] Phase 5 content & sharing (museum 16, multiverse 4, WebM+GIF, music, PWA)
-- [ ] Phase 6 reach (i18n Hindi, WebXR, perf, WebGPU flag)
+- [x] Phase 6 reach (Hindi everywhere for labels + content, WebXR, perf panel, WebGPU check flag)
 - [ ] Phase 7 docs + regression + merge to main
 - [ ] Polish loops + extras
 
-NEXT STEP: Phase 6 in src/v2/phase6.ts: Hindi for UI labels (phrase dictionary applied to v2 DOM + hi.ts keys for Phase 1 strings; lessons/glossary already bilingual), WebXR button with fallback, performance panel (fps, particles, quality), optional WebGPU flag (?webgpu=1, detection only unless safe).
+NEXT STEP: Phase 7: README v2 section (every feature + approximation), SUMMARY.md, CHANGELOG.md, DEMO_SCRIPT_2MIN.md, WHAT_TO_TRY_FIRST.md; regression pass (build, tests, old seed fingerprints); then merge improve-v2 into main and push.
