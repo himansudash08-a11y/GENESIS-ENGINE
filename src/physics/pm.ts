@@ -40,10 +40,10 @@ export class PMSim {
   sigmaDelta = 0;
   steps = 0;
 
-  constructor(params: SimParams, ic?: { pos: Float32Array; mom: Float32Array; a: number }) {
+  constructor(params: SimParams, ic?: { pos: Float32Array; mom: Float32Array; a: number } | null, onProgress?: (stage: string, frac: number) => void) {
     this.N = params.grid ?? GRID;
     this.params = { ...params };
-    const init = ic ?? makeInitialConditions(params);
+    const init = ic ?? makeInitialConditions(params, onProgress);
     this.pos = init.pos; this.mom = init.mom; this.a = init.a;
     this.n = this.pos.length / 3;
     this.ok0 = 1 - effectiveOm(params) - params.OL;

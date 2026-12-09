@@ -29,3 +29,10 @@
 - v2: all new work in src/v2/, installed by one call from features/index.ts; existing modules only get additive hooks (events, optional params).
 - v2: ?test=1 (query string) → 17³ = 4,913 particles on a 16³ mesh; SimParams gained optional `grid` and `w` (hash writes w only when ≠ −1), so old seed URLs are bit-identical (tests/regression.test.ts).
 - v2: visual checks use scripts/shot-v2.mjs (?test=1, swiftshader flags, self-timeout 55 s, always under `timeout 60`).
+- v2 P1: tutorial auto-starts only on a true first visit (no genesis.* keys); returning users keep the classic start and can replay it from Settings/Ctrl+K.
+- v2 P1: Simple mode = new "Quick controls" panel + advanced tool buttons hidden (still in Explore/Ctrl+K). Advanced = exact original layout. First visits default to Simple.
+- v2 P1: custom tooltips appear on keyboard focus and for controls without a native title (no double tooltips); physics sliders get glossary definitions.
+- v2 P1: quality tiers change only rendering (pixel ratio/point size); particle count changes only on explicit "Apply" (keeps seed links reproducible). "High" = original rendering.
+- v2 P1: reduced motion follows the OS preference by default (accessibility over strict default); palettes via a shader uniform whose default 0 = original ramp.
+- v2 P1: panels top offset now follows the real toolbar height (fixes overlap when the toolbar wraps; identical when it does not).
+- v2 P1: v2 shortcuts use a separate listener with free keys (X explore, `,` settings, I glossary, Ctrl+K palette); E/WASD stay fly keys.

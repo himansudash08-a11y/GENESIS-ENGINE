@@ -10,6 +10,8 @@ import { stretch } from './stretch';
 
 /** Feature modules registered here (steps 2–5 + stretch). */
 export function installFeatures(app: App) {
+  // v2: detect a first visit before any legacy code writes to localStorage
+  const firstVisit = !Object.keys(localStorage).some((k) => k.startsWith('genesis.'));
   const panels: Panel[] = [];
   const dm = darkMatterLab(app);
   const ms = missions(app);
@@ -67,5 +69,7 @@ export function installFeatures(app: App) {
     v: () => soundBtn.click(), p: shot, t: () => tour.toggle(), '?': () => help.toggle(), ...st.shortcuts,
   });
   (window as any).features = { dm, ms, gs, god, tour, sound, help, st };
+  // v2 (additive): friendly layer, science views, learning, sharing — see src/v2/
+  import('../v2/index').then((m) => m.installV2(app, { dm, ms, gs, god, help, tour, sound, st }, firstVisit)).catch((e) => console.error('v2 failed to load', e));
   if (!localStorage.getItem('genesis.seenTour')) { localStorage.setItem('genesis.seenTour', '1'); toast('New here? Press T (or 🎬 Tour) for a 90-second guided tour.', 7000); }
 }

@@ -21,4 +21,5 @@ export type FromWorker =
   | { type: 'halos'; halos: HaloInfo[]; a: number }
   | { type: 'rotcurve'; id: number; r: number[]; v: number[] }
   | { type: 'notice'; text: string }
-  | { type: 'halt' };
+  | { type: 'halt' }
+  | { type: 'progress'; stage: string; frac: number; n: number };

@@ -22,6 +22,8 @@ export class App {
   stepMs = 0;
   /** v2: automated-check mode (?test=1) */
   testMode = false;
+  /** v2: last IC-building progress message (for the loading screen) */
+  lastProgress: { stage: string; frac: number; n: number } | null = null;
   private pending = false;
   private listeners: Record<string, Listener<any>[]> = {};
   /** history of (a, sigma) for audio/graphs */
@@ -47,6 +49,7 @@ export class App {
   private spawnWorker() {
     this.worker = new Worker(new URL('./sim.worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = (e: MessageEvent<FromWorker>) => this.onMsg(e.data);
+    this.worker.onerror = (e) => this.emit('workerError', e); // v2: friendly error overlay listens
   }
 
   send(m: ToWorker, t: Transferable[] = []) { this.worker.postMessage(m, t); }
@@ -81,6 +84,10 @@ export class App {
         break;
       case 'notice':
         toast(m.text, 6000);
+        break;
+      case 'progress':
+        this.lastProgress = m;
+        this.emit('progress', m);
         break;
       case 'halt':
         this.playing = false;

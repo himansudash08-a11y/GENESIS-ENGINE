@@ -2,7 +2,16 @@ import { App } from './app';
 import { el, button, toast } from './ui/ui';
 import { universePanel } from './features/universePanel';
 
-const app = new App(document.getElementById('view') as HTMLCanvasElement);
+let appOrNull: App | null = null;
+try {
+  appOrNull = new App(document.getElementById('view') as HTMLCanvasElement);
+} catch (e) {
+  // v2: friendly message when WebGL cannot start (previously a blank page)
+  const box = document.getElementById('loading');
+  if (box) { box.hidden = false; box.innerHTML = '<div class="load-card"><h2>3D graphics could not start</h2><p>Your browser could not start WebGL. Try another browser, enable hardware acceleration, or update your graphics drivers.</p><p class="note">' + String((e as Error)?.message ?? e).replace(/</g, '&lt;') + '</p></div>'; }
+  throw e;
+}
+const app = appOrNull;
 (window as any).genesis = app; // for debugging / automated screenshots
 
 // ---------- top bar ----------
@@ -42,6 +51,7 @@ function updateReadout() {
   );
 }
 app.on('state', updateReadout);
+app.on('state', () => { const l = document.getElementById('loading'); if (l && !l.dataset.v2) l.hidden = true; });
 app.on('ready', (m: any) => console.info(`Universe ready: ${m.n} particles in ${m.ms.toFixed(0)} ms`));
 
 // ---------- keyboard ----------
