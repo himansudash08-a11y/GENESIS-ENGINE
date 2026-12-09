@@ -20,3 +20,4 @@
 - God tools: black hole = point mass deposited on mesh (softened, labelled); dark-energy injection via deltaOL; collision = +1000 km/s to each of two largest FoF halos.
 - Audio: synthesized drone (pitch ← H(a), filter ← σδ) + bells on halo-finder results; off by default (needs user gesture).
 - Tour: 10 on-screen steps, ~100 s auto-advance with Back/Next/Hold; shortcuts listed in a help dialog (?).
+- Tests: Poisson and growth tests use 64^3 particles (one per cell); 16^3 on a 64^3 mesh is shot-noise dominated (first attempt failed for that reason, not a physics bug).
