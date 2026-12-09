@@ -61,6 +61,15 @@ The v1 physics, controls, visuals and the `#` URL seed format are unchanged; the
 - Procedural music driven by the simulation (Shift+M), with volume and mute.
 - An installable offline PWA (manifest, service worker, icons).
 
+**Extras (after Phase 7)**
+- A "Build your own universe" wizard: 6 plain-language questions, a live honest preview (geometry, age, fate, structure), then one click to build the universe from the Big Bang.
+- 4 more museum exhibits (see above).
+- Polish:
+  - Timeline labels no longer collide.
+  - Tooltips appear only during keyboard navigation.
+  - The Explore menu is ordered by importance.
+  - Corrected epoch ages and dark-energy timing, the Big Rip time and the Hubble-solved age gap, each now tied to the code by a test.
+
 **Reach (Phase 6)**
 - An i18n framework, with English as the source of truth and Hindi available. **The app always opens in English.** Hindi shows only when picked in Settings for that visit, or with `?lang=hi`.
 - WebXR viewing with a plain fallback message.

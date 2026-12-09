@@ -27,6 +27,7 @@ Run `npm install`, then `npm run dev`, and open the printed URL. Ctrl+K finds an
    - A camera path exported as video.
    - Music (Shift+M).
    - The script console. Example scripts are built in, and the file format is in `docs/SCENARIOS.md`.
-8. **Make it yours.** Settings (`,`) has Simple/Advanced mode, colour-blind-safe palettes, reduced motion, high contrast, large text and quality.
+8. **Build your own universe** (Ctrl+K → "Build your own universe"): answer 6 questions, watch the preview predict its age and fate, then build it.
+9. **Make it yours.** Settings (`,`) has Simple/Advanced mode, colour-blind-safe palettes, reduced motion, high contrast, large text and quality.
 
 Every science view is tagged **REAL**, **MODEL** or **APPROXIMATION**. The README explains each tag and lists what the simulation cannot do.

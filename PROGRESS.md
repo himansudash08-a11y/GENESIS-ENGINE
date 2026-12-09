@@ -13,4 +13,4 @@
 - [x] Phase 7 docs + regression + merge to main
 - [ ] Polish loops + extras
 
-NEXT STEP: merge improve-v2 into main and push; then polish loop 1 (visual beauty), polish loop 2 (scientific honesty audit), then extras: build-your-own-universe wizard, more museum presets (more languages dropped at the owner's request: app stays English).
+NEXT STEP: done. v2 phases 1–7, both polish loops, the wizard and 4 extra museum exhibits are complete and merged to main. More languages were dropped at the owner's request (app stays English). Possible future work: real-GPU fps measurement, WebXR/WebGPU on real hardware.

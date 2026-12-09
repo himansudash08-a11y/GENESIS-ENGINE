@@ -183,6 +183,7 @@ v2 only adds things (see `CHANGELOG.md`). Old seed links reproduce bit-identical
 | Learn (8 lessons, 3 questions each), classroom links, script console | Explore; `?class=` | see `docs/SCENARIOS.md` | text |
 | Universe Museum (20) | Explore | presets that change matter or dark energy keep the **same early-universe ripples** (σ8 rescaled by the growth-factor ratio) | "No dark matter" uses σ8 = 0.05, a textbook order-of-magnitude estimate (APPROXIMATION); "stars can't ignite" only dims the view (illustrative) |
 | Multiverse ×4 | Explore | up to 4 universes in a lock-step worker, same Δln a per step | 40³ particles each |
+| Build your own universe (wizard) | Explore; Ctrl+K | 6 plain-language questions → parameters; live preview of geometry, age, fate and structure from the same Friedmann and growth code | each preview line is tagged; σ8 uses same-early-ripples scaling; ages are flagged against the oldest stars (~12–13 Gyr) |
 | Video/GIF, procedural music | Explore; Shift+M | in-house GIF encoder; music follows growth, density and expansion | the music mapping is artistic |
 | PWA, WebXR, performance panel, WebGPU check | install; Explore; `` ` ``; `?webgpu=1` | WebGPU only *validates* a mass-deposit kernel against the CPU | WebXR and WebGPU are **untested on real hardware** |
 

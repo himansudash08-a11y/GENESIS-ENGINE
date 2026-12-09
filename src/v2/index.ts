@@ -12,6 +12,7 @@ import { installPhase3 } from './phase3';
 import { installPhase4 } from './phase4';
 import { installPhase5 } from './phase5';
 import { installPhase6 } from './phase6';
+import { installExtras } from './extras';
 
 /** Adapter so v2 can show/hide the pre-v2 Physics panel (created in main.ts) without touching it. */
 function domPanel(id: string): Panel | null {
@@ -109,6 +110,7 @@ export function installV2(app: App, legacyIn: Omit<Legacy, 'universe'>, firstVis
   installPhase4(ctx);
   installPhase5(ctx);
   installPhase6(ctx);
+  installExtras(ctx);
   palette.reindex();
 
   if (tut.shouldAutoStart(firstVisit)) setTimeout(() => tut.start(), 900);
