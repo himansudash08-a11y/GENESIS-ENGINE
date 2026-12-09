@@ -41,3 +41,9 @@
 - v2/P2: the timeline is log(a) over the simulated range [0.02, 3]; inflation, first atoms and heat death sit in fixed end slots marked "outside the simulation".
 - v2/P2: bloom (UnrealBloomPass) exists only in photo mode, so the default render path is unchanged.
 - v2/P2: video uses MediaRecorder on canvas.captureStream (WebM, or MP4 on Safari); there is no GIF encoder dependency (WebM is smaller and needs no library).
+- v2/P3: science maths lives in src/v2/science/*.ts (pure, tested); panels in phase3.ts/phase3b.ts. Every view carries REAL/MODEL/APPROXIMATION tags.
+- v2/P3: Hubble diagram shows theory curves only (no remembered supernova data points, to avoid presenting approximate numbers as data); Milky Way curve uses the published Eilers et al. 2019 linear fit, tagged REAL.
+- v2/P3: "CMB from the initial fluctuations" = Sachs–Wolfe map of this box's initial potential (new panel); the v1 full-sky toy viewer is unchanged and linked.
+- v2/P3: the fate selector rebuilds the simulation with w or negative Λ (consistent from the Big Bang) instead of changing live; Big Rip destruction times use Caldwell et al. 2003, outside the simulation's resolution.
+- v2/P3: lensing uses its own WebGL context, created only while the panel is open and disposed on close.
+- v2/P3: galaxy collision is restricted N-body (test particles + 2 softened cores), labelled; no dynamical friction.

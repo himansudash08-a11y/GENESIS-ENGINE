@@ -121,3 +121,19 @@ body.v2-photo #topbar, body.v2-photo #hud, body.v2-photo #panels, body.v2-photo 
   #v2-timeline .tl-ep:not(.key) { display: none; }
   #v2-explainer { width: calc(100vw - 20px); bottom: 150px; }
 }
+
+/* ---- Phase 3 science views ---- */
+.v2-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.v2-tabs .btn { font-size: 12px; padding: 4px 8px; }
+#v2-pow { position: fixed; right: 12px; top: calc(var(--toolbar-h, 48px) + 12px); width: 280px; z-index: 30;
+  background: rgba(8, 12, 24, 0.92); border: 1px solid #2a3550; border-radius: 10px; padding: 10px 12px; color: #dfe7f7; }
+#v2-pow h3 { margin: 0 0 6px; font-size: 14px; }
+.pow-scale { font-size: 13px; margin-bottom: 6px; }
+.pow-ladder { list-style: none; margin: 0 0 8px; padding: 0; }
+.pow-ladder li { margin: 3px 0; }
+.pow-ladder .btn { font-size: 12px; padding: 3px 8px; }
+.pow-ladder .btn.out { border-style: dashed; }
+#v2-pow-illus { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 5; pointer-events: none; }
+#v2-pow-illus-tag { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--toolbar-h, 48px) + 50px); z-index: 31;
+  background: rgba(8, 12, 24, 0.9); padding: 6px 10px; border-radius: 8px; font-size: 13px; color: #ffd166; }
+body.v2-photo #v2-pow, body.v2-photo #v2-pow-illus-tag { display: none; }
