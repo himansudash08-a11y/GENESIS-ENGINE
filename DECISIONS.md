@@ -36,3 +36,8 @@
 - v2 P1: reduced motion follows the OS preference by default (accessibility over strict default); palettes via a shader uniform whose default 0 = original ramp.
 - v2 P1: panels top offset now follows the real toolbar height (fixes overlap when the toolbar wraps; identical when it does not).
 - v2 P1: v2 shortcuts use a separate listener with free keys (X explore, `,` settings, I glossary, Ctrl+K palette); E/WASD stay fly keys.
+- v2/P2: undo/redo wraps app.live/app.rebuild (one slider drag = one undo step, 800 ms merge window); replays call the originals, so nothing is recorded twice.
+- v2/P2: save slots store params + scale factor + camera; loading rebuilds from the seed and re-simulates to that a (black holes and injected dark energy are not saved, as the UI says).
+- v2/P2: the timeline is log(a) over the simulated range [0.02, 3]; inflation, first atoms and heat death sit in fixed end slots marked "outside the simulation".
+- v2/P2: bloom (UnrealBloomPass) exists only in photo mode, so the default render path is unchanged.
+- v2/P2: video uses MediaRecorder on canvas.captureStream (WebM, or MP4 on Safari); there is no GIF encoder dependency (WebM is smaller and needs no library).

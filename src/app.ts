@@ -44,6 +44,8 @@ export class App {
   }
 
   on<T = any>(ev: string, fn: Listener<T>) { (this.listeners[ev] ??= []).push(fn); }
+  /** v2: unsubscribe */
+  off(ev: string, fn: Listener<any>) { const l = this.listeners[ev]; if (l) { const i = l.indexOf(fn); if (i >= 0) l.splice(i, 1); } }
   emit(ev: string, v?: any) { for (const f of this.listeners[ev] ?? []) f(v); }
 
   private spawnWorker() {
