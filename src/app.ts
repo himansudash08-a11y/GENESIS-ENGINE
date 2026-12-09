@@ -24,6 +24,11 @@ export class App {
   private listeners: Record<string, Listener<any>[]> = {};
   /** history of (a, sigma) for audio/graphs */
   growth: { a: number; sigma: number }[] = [];
+  /** keyboard shortcuts (lower-case key -> action); features add to this */
+  shortcuts: Record<string, () => void> = {};
+  /** optional canvas click interceptor (god tools); return true if handled */
+  emitPick?: (e: PointerEvent) => boolean;
+  addTool(b: HTMLElement) { document.getElementById('tools')!.append(b); }
 
   constructor(canvas: HTMLCanvasElement) {
     this.view = new Universe3D(canvas);

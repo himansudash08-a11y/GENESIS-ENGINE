@@ -8,12 +8,11 @@ const app = new App(document.getElementById('view') as HTMLCanvasElement);
 // ---------- top bar ----------
 const bar = document.getElementById('topbar')!;
 bar.append(el('h1', {}, 'GENESIS ENGINE ', el('span', {}, '· rewrite the universe')));
-export const tools = el('div', { class: 'row', id: 'tools' });
-bar.append(tools);
+bar.append(el('div', { class: 'row', id: 'tools' }));
 
 const universe = universePanel(app);
 const uniBtn = button('⚙ Physics', () => universe.toggle(), { key: 'L', title: 'Laws of physics panel (L)' });
-tools.append(uniBtn);
+app.addTool(uniBtn);
 
 // ---------- HUD ----------
 const hud = document.getElementById('hud')!;
@@ -46,7 +45,7 @@ app.on('state', updateReadout);
 app.on('ready', (m: any) => console.info(`Universe ready: ${m.n} particles in ${m.ms.toFixed(0)} ms`));
 
 // ---------- keyboard ----------
-export const shortcuts: Record<string, () => void> = {
+const shortcuts = Object.assign(app.shortcuts, {
   ' ': () => app.setPlaying(!app.playing),
   '.': () => app.requestStep(),
   r: () => app.rebuild(),
@@ -54,7 +53,7 @@ export const shortcuts: Record<string, () => void> = {
   '[': () => { const i = Math.max(0, speeds.indexOf(app.dlna) - 1); app.dlna = speeds[i]; speedSel.value = String(speeds[i]); toast(`Speed ${speedSel.selectedOptions[0].text}`, 1200); },
   ']': () => { const i = Math.min(speeds.length - 1, speeds.indexOf(app.dlna) + 1); app.dlna = speeds[i]; speedSel.value = String(speeds[i]); toast(`Speed ${speedSel.selectedOptions[0].text}`, 1200); },
   o: () => { app.view.controls.autoRotate = !app.view.controls.autoRotate; },
-};
+} as Record<string, () => void>);
 window.addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;
   if (t instanceof HTMLInputElement && t.type === 'text') return;

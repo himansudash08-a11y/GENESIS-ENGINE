@@ -6,3 +6,8 @@
 - Particles: 60^3 = 216,000 on a lattice (closest "nice" cube to 200k), forces on 64^3 mesh with CIC deposit/interpolation.
 - FFT: hand-written radix-2 complex 3D FFT in Float64 (no dependency); finite-difference gradient so momentum is conserved by construction.
 - Initial conditions: Zel'dovich approximation from BBKS-shaped P(k) normalised to sigma8 at a=1, started at a=0.02 (z=49).
+- MOND mode: only Ωb gravitates, Newtonian mesh field boosted per cell by RAR ν(y); same initial field as CDM (generous to MOND) — labelled toy model.
+- WDM: Bode et al. 2001 transfer cutoff only; no thermal velocities.
+- Halo finder: FoF b=0.2, ≥20 particles, cell list (≤128^3 cells) + union-find in the worker; auto-run every 10 steps.
+- Rotation curves in the inspector are spherical averages of sim particles; "visible only" curve = all-matter × sqrt(Ωb/Ωm) (labelled).
+- Playwright: default chromium launch (swiftshader flags hung headless run); one screenshot per step saved to shots/.
