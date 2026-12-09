@@ -68,7 +68,7 @@ export interface ICResult {
  * phases for every dark-matter model (fair comparisons).
  */
 export function makeInitialConditions(p: SimParams): ICResult {
-  const N = GRID, N3 = N * N * N;
+  const N = p.grid ?? GRID, N3 = N * N * N;
   const rng = new RNG(p.seed);
   const re = new Float64Array(N3), im = new Float64Array(N3);
   for (let i = 0; i < N3; i++) re[i] = rng.gauss();

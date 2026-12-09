@@ -8,6 +8,7 @@ export interface CosmoParams {
   Om: number; // total matter (dark + baryons)
   OL: number; // dark energy (cosmological constant)
   Or?: number; // radiation (default 0)
+  w?: number; // v2: dark-energy equation of state (default −1); ρ_DE ∝ a^(−3(1+w))
   Ok?: number; // curvature override (default 1 - Om - OL - Or); used when dark energy is injected
 }
 
@@ -15,16 +16,21 @@ export interface CosmoParams {
 export const hubbleTimeGyr = (H0: number) => 977.792 / H0;
 
 /** Raw E² (can be negative past a turnaround — i.e. that a is never reached). */
+/** Dark-energy density relative to today: Ω_DE a^(−3(1+w)); exactly Ω_Λ when w is undefined or −1. */
+export function deTerm(a: number, p: CosmoParams): number {
+  return p.w === undefined || p.w === -1 ? p.OL : p.OL * Math.pow(a, -3 * (1 + p.w));
+}
+
 export function E2(a: number, p: CosmoParams): number {
   const Or = p.Or ?? 0;
   const Ok = p.Ok ?? 1 - p.Om - p.OL - Or;
-  return Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + p.OL;
+  return Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + deTerm(a, p);
 }
 
 export function E(a: number, p: CosmoParams): number {
   const Or = p.Or ?? 0;
   const Ok = p.Ok ?? 1 - p.Om - p.OL - Or;
-  const v = Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + p.OL;
+  const v = Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + deTerm(a, p);
   return Math.sqrt(Math.max(v, 1e-12));
 }
 

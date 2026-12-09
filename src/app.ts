@@ -20,6 +20,8 @@ export class App {
   halos: HaloInfo[] = [];
   selected: HaloInfo | null = null;
   stepMs = 0;
+  /** v2: automated-check mode (?test=1) */
+  testMode = false;
   private pending = false;
   private listeners: Record<string, Listener<any>[]> = {};
   /** history of (a, sigma) for audio/graphs */
@@ -33,6 +35,9 @@ export class App {
   constructor(canvas: HTMLCanvasElement) {
     this.view = new Universe3D(canvas);
     this.params = paramsFromHash(location.hash);
+    // v2: ?test=1 — tiny universe (17³ ≈ 4.9k particles, 16³ mesh) for automated checks. Query string, so the # seed format is untouched.
+    this.testMode = new URLSearchParams(location.search).get('test') === '1';
+    if (this.testMode) Object.assign(this.params, { nPart: 17, grid: 16 });
     this.spawnWorker();
   }
 
@@ -102,7 +107,7 @@ export class App {
     this.halos = []; this.selected = null; this.growth = [];
     this.view.setHaloMarkers([]); this.view.select(null); this.view.setCivs([]);
     this.pending = true;
-    this.send({ type: 'init', params: { ...this.params } });
+    this.send({ type: 'init', params: { ...this.params, ...(this.testMode ? { nPart: 17, grid: 16 } : {}) } });
     this.pending = false;
     this.emit('rebuild', this.params);
     this.emit('halos', []);

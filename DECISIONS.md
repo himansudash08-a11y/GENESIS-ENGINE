@@ -26,3 +26,6 @@
 - Stretch (a) CMB: toy D_ℓ shaped by eye to resemble Planck TT, with peak spacing from our θ* model; flat-sky 20° patch via 2D FFT (256², power-of-two). Clearly labelled not a Boltzmann code.
 - Stretch (b) Multiverse: separate worker runs two 40³ universes with the same seed; projected density images.
 - Stretch (c) Gallery: 12 presets that keep the current seed; "Open" replaced by "Closed & Doomed" after testing showed the dramatic recollapse case is more instructive.
+- v2: all new work in src/v2/, installed by one call from features/index.ts; existing modules only get additive hooks (events, optional params).
+- v2: ?test=1 (query string) → 17³ = 4,913 particles on a 16³ mesh; SimParams gained optional `grid` and `w` (hash writes w only when ≠ −1), so old seed URLs are bit-identical (tests/regression.test.ts).
+- v2: visual checks use scripts/shot-v2.mjs (?test=1, swiftshader flags, self-timeout 55 s, always under `timeout 60`).

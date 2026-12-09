@@ -14,6 +14,10 @@ export interface SimParams {
   mondA0: number; // MOND acceleration scale in units of 1.2e-10 m/s^2
   nPart: number; // particles per side (nPart^3 particles)
   aStart: number;
+  /** v2: PM mesh cells per side (default GRID = 64; ?test=1 uses 16). Not stored in the URL hash. */
+  grid?: number;
+  /** v2: dark-energy equation of state w (default −1 = cosmological constant). Written to the hash only when ≠ −1. */
+  w?: number;
 }
 
 export const BOX_MPC_H = 100; // comoving box side, Mpc/h
@@ -44,6 +48,7 @@ const KEYS: (keyof SimParams)[] = ['seed', 'H0', 'Om', 'Ob', 'OL', 'sigma8', 'ns
 export function paramsToHash(p: SimParams): string {
   const q = new URLSearchParams();
   for (const k of KEYS) q.set(k, String(p[k]));
+  if (p.w !== undefined && p.w !== -1) q.set('w', String(p.w)); // v2, additive: old hashes are unchanged
   return '#' + q.toString();
 }
 
@@ -60,6 +65,8 @@ export function paramsFromHash(hash: string): SimParams {
       if (Number.isFinite(n)) (p as any)[k] = n;
     }
   }
+  const w = q.get('w');
+  if (w !== null && Number.isFinite(Number(w))) p.w = Math.max(-3, Math.min(0, Number(w)));
   p.nPart = Math.max(16, Math.min(80, Math.round(p.nPart)));
   return p;
 }

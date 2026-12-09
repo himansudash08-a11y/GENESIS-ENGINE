@@ -26,3 +26,17 @@ describe('seed URLs from before improve-v2 produce the same universe', () => {
     expect(fnv(m.pos)).toBe(3372363793);
   }, 60000);
 });
+
+describe('v2 additive parameters', () => {
+  it('test mode (17³ particles, 16³ mesh) builds and steps', () => {
+    const s = new PMSim({ ...DEFAULT_PARAMS, nPart: 17, grid: 16 });
+    expect(s.n).toBe(4913);
+    for (let i = 0; i < 5; i++) s.step(0.3);
+    expect(Number.isFinite(s.sigmaDelta)).toBe(true);
+  });
+  it('w = −1 written explicitly gives the same hash as before; other w round-trips', async () => {
+    const { paramsToHash } = await import('../src/physics/params');
+    expect(paramsToHash({ ...DEFAULT_PARAMS, w: -1 })).toBe(paramsToHash(DEFAULT_PARAMS));
+    expect(paramsFromHash(paramsToHash({ ...DEFAULT_PARAMS, w: -1.5 })).w).toBe(-1.5);
+  });
+});

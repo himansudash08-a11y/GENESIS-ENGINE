@@ -15,7 +15,7 @@ import { makeInitialConditions, wrap } from './ic';
 export interface Body { x: number; y: number; z: number; px: number; py: number; pz: number; m: number } // m in particle masses
 
 export class PMSim {
-  readonly N = GRID;
+  readonly N: number;
   n: number; // number of particles
   pos: Float32Array;
   mom: Float32Array;
@@ -41,6 +41,7 @@ export class PMSim {
   steps = 0;
 
   constructor(params: SimParams, ic?: { pos: Float32Array; mom: Float32Array; a: number }) {
+    this.N = params.grid ?? GRID;
     this.params = { ...params };
     const init = ic ?? makeInitialConditions(params);
     this.pos = init.pos; this.mom = init.mom; this.a = init.a;
@@ -64,7 +65,7 @@ export class PMSim {
 
   cosmo(): CosmoParams {
     const Om = effectiveOm(this.params);
-    return { H0: this.params.H0, Om, OL: this.params.OL + this.deltaOL, Ok: this.ok0 };
+    return { H0: this.params.H0, Om, OL: this.params.OL + this.deltaOL, Ok: this.ok0, w: this.params.w };
   }
 
   /** CIC deposit of particles (+ bodies) into rho as density contrast. */
