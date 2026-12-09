@@ -45,6 +45,18 @@ void main(){
   gl_FragColor = vec4(vColor * g * vAlpha * uBright, 1.0);
 }`;
 
+let dotTex: THREE.Texture | null = null;
+function dot(): THREE.Texture {
+  if (dotTex) return dotTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  dotTex = new THREE.CanvasTexture(c);
+  return dotTex;
+}
+
 export class Universe3D {
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
@@ -135,7 +147,7 @@ export class Universe3D {
     list.forEach((h, i) => { const v = Universe3D.toWorld(h.cx, h.cy, h.cz); pos[3 * i] = v.x; pos[3 * i + 1] = v.y; pos[3 * i + 2] = v.z; });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    const m = new THREE.PointsMaterial({ color: 0x66e0ff, size: 5, sizeAttenuation: false, transparent: true, opacity: 0.35, depthWrite: false });
+    const m = new THREE.PointsMaterial({ color: 0x66e0ff, size: 6, map: dot(), sizeAttenuation: false, transparent: true, opacity: 0.45, depthWrite: false });
     this.haloGroup.add(new THREE.Points(g, m));
   }
 
@@ -146,12 +158,12 @@ export class Universe3D {
     list.forEach((c, i) => {
       const v = Universe3D.toWorld(c.x, c.y, c.z);
       pos.set([v.x, v.y, v.z], 3 * i);
-      col.set([0.3 + 0.7 * c.age, 1, 0.45], 3 * i);
+      col.set([0.15 + 0.35 * c.age, 1, 0.35], 3 * i);
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    this.civGroup.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 9, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false, blending: THREE.AdditiveBlending })));
+    this.civGroup.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 11, map: dot(), sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 1, depthWrite: false, depthTest: false })));
   }
 
   select(h: { cx: number; cy: number; cz: number; rmax: number } | null) {

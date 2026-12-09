@@ -16,3 +16,4 @@
 - Hubble Tension: θ* calibrated to Planck 2018 best fit; fixes = early-dark-energy r_s shrink, ladder calibration bias, Ωm; judgement-based plausibility penalties shown explicitly.
 - Fine-Tuning: power-law toy scalings normalised to our universe; score = failure modes discovered (12 each, 7 modes) + 16 for returning to habitability; diproton is a warning (debated), not a failure.
 - Injected dark energy keeps Ωk fixed (adds a constant to E²) instead of renormalising, so E(1) may exceed 1.
+- Great Silence: log-uniform Monte Carlo (4000 draws) per Drake factor with user centre+width; halos get 1% stellar mass; "us" marked on smallest halo as a labelled stand-in (Local Group is below resolution).
