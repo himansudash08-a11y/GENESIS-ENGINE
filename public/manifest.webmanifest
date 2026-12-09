@@ -1,0 +1,17 @@
+{
+  "name": "Genesis Engine — Rewrite the Universe",
+  "short_name": "Genesis",
+  "description": "Interactive cosmos simulator: watch structure form from the Big Bang and change the laws of physics live. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#02030a",
+  "theme_color": "#060a1a",
+  "orientation": "any",
+  "categories": ["education", "science"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

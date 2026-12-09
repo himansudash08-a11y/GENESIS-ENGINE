@@ -20,6 +20,10 @@ export class App {
   halos: HaloInfo[] = [];
   selected: HaloInfo | null = null;
   stepMs = 0;
+  /** v2: automated-check mode (?test=1) */
+  testMode = false;
+  /** v2: last IC-building progress message (for the loading screen) */
+  lastProgress: { stage: string; frac: number; n: number } | null = null;
   private pending = false;
   private listeners: Record<string, Listener<any>[]> = {};
   /** history of (a, sigma) for audio/graphs */
@@ -33,15 +37,21 @@ export class App {
   constructor(canvas: HTMLCanvasElement) {
     this.view = new Universe3D(canvas);
     this.params = paramsFromHash(location.hash);
+    // v2: ?test=1 — tiny universe (17³ ≈ 4.9k particles, 16³ mesh) for automated checks. Query string, so the # seed format is untouched.
+    this.testMode = new URLSearchParams(location.search).get('test') === '1';
+    if (this.testMode) Object.assign(this.params, { nPart: 17, grid: 16 });
     this.spawnWorker();
   }
 
   on<T = any>(ev: string, fn: Listener<T>) { (this.listeners[ev] ??= []).push(fn); }
+  /** v2: unsubscribe */
+  off(ev: string, fn: Listener<any>) { const l = this.listeners[ev]; if (l) { const i = l.indexOf(fn); if (i >= 0) l.splice(i, 1); } }
   emit(ev: string, v?: any) { for (const f of this.listeners[ev] ?? []) f(v); }
 
   private spawnWorker() {
     this.worker = new Worker(new URL('./sim.worker.ts', import.meta.url), { type: 'module' });
     this.worker.onmessage = (e: MessageEvent<FromWorker>) => this.onMsg(e.data);
+    this.worker.onerror = (e) => this.emit('workerError', e); // v2: friendly error overlay listens
   }
 
   send(m: ToWorker, t: Transferable[] = []) { this.worker.postMessage(m, t); }
@@ -77,6 +87,10 @@ export class App {
       case 'notice':
         toast(m.text, 6000);
         break;
+      case 'progress':
+        this.lastProgress = m;
+        this.emit('progress', m);
+        break;
       case 'halt':
         this.playing = false;
         this.emit('playing', false);
@@ -102,7 +116,7 @@ export class App {
     this.halos = []; this.selected = null; this.growth = [];
     this.view.setHaloMarkers([]); this.view.select(null); this.view.setCivs([]);
     this.pending = true;
-    this.send({ type: 'init', params: { ...this.params } });
+    this.send({ type: 'init', params: { ...this.params, ...(this.testMode ? { nPart: 17, grid: 16 } : {}) } });
     this.pending = false;
     this.emit('rebuild', this.params);
     this.emit('halos', []);

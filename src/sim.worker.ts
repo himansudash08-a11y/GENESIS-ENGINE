@@ -40,7 +40,8 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
   switch (m.type) {
     case 'init': {
       const t0 = performance.now();
-      sim = new PMSim(m.params as SimParams);
+      sim = new PMSim(m.params as SimParams, null, (stage, frac) => post({ type: 'progress', stage, frac, n: (m.params as SimParams).nPart ** 3 }));
+      post({ type: 'progress', stage: 'forces', frac: 0.9, n: sim.n });
       sim.computeForces();
       fof = null;
       post({ type: 'ready', n: sim.n, ms: performance.now() - t0 });

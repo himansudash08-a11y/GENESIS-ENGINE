@@ -55,3 +55,16 @@ canvas.chart { width: 100%; height: 150px; display: block; background: #0a1022; 
 .gallery button { text-align: left; height: 100%; }
 .gallery small { display: block; color: var(--mut); margin-top: 3px; }
 @media (max-width: 760px) { .panel { width: calc(100vw - 20px) !important; left: 10px; right: 10px; transform: none; } }
+
+/* loading overlay (v2; static markup so it shows before any script runs) */
+#loading { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #0b1230 0%, #02030a 70%); transition: opacity .6s; }
+#loading[hidden] { display: none; }
+#loading.fade { opacity: 0; pointer-events: none; }
+.load-card { text-align: center; max-width: 420px; padding: 20px; }
+.load-card h2 { font-weight: 600; letter-spacing: .04em; margin: 14px 0 10px; }
+.load-orb { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0%, #ffcf8a 20%, #ff6aa2 45%, #5b3bd6 70%, transparent 72%); animation: orb 2.4s ease-in-out infinite; box-shadow: 0 0 40px #ff6aa255; }
+@keyframes orb { 50% { transform: scale(1.12); filter: hue-rotate(40deg); } }
+.load-bar { height: 6px; background: #1a2340; border-radius: 3px; overflow: hidden; }
+.load-bar i { display: block; height: 100%; background: linear-gradient(90deg, #66e0ff, #ff8a5c); transition: width .3s; }
+.load-stage { color: var(--mut); margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { .load-orb { animation: none; } }

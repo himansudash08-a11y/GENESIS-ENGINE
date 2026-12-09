@@ -8,6 +8,7 @@ attribute float dens;
 uniform float uSize;
 uniform float uPixelRatio;
 uniform float uStar;
+uniform float uPalette; // v2: 0 = classic (default), 1 = viridis, 2 = cividis, 3 = mono
 varying vec3 vColor;
 varying float vAlpha;
 vec3 ramp(float t){
@@ -19,6 +20,22 @@ vec3 ramp(float t){
   if (t<3.0) return mix(c2,c3,t-2.0);
   return mix(c3,c4,t-3.0);
 }
+// v2 colour-blind-safe palettes: viridis (published polynomial fit), cividis (5-sample interpolation)
+vec3 viridis(float t){
+  const vec3 c0=vec3(0.2777,0.0054,0.3341),c1=vec3(0.1051,1.4046,1.3846),c2=vec3(-0.3309,0.2148,0.0951),c3=vec3(-4.6342,-5.7991,-19.3324),c4=vec3(6.2283,14.1799,56.6906),c5=vec3(4.7764,-13.7451,-65.3530),c6=vec3(-5.4355,4.6459,26.3124);
+  return c0+t*(c1+t*(c2+t*(c3+t*(c4+t*(c5+t*c6)))));
+}
+vec3 cividis(float t){ // piecewise-linear through 5 samples of matplotlib cividis
+  vec3 a0=vec3(0.000,0.133,0.306), a1=vec3(0.231,0.286,0.424), a2=vec3(0.486,0.482,0.471), a3=vec3(0.737,0.686,0.435), a4=vec3(0.996,0.910,0.220);
+  t = clamp(t,0.0,1.0)*4.0;
+  if (t<1.0) return mix(a0,a1,t); if (t<2.0) return mix(a1,a2,t-1.0); if (t<3.0) return mix(a2,a3,t-2.0); return mix(a3,a4,t-3.0);
+}
+vec3 paletteColor(float t){
+  if (uPalette < 0.5) return ramp(t);
+  if (uPalette < 1.5) return viridis(t);
+  if (uPalette < 2.5) return cividis(t);
+  return vec3(0.25 + 0.75 * t);
+}
 void main(){
   vec3 p = (position - 0.5) * ${BOX.toFixed(1)};
   vec4 mv = modelViewMatrix * vec4(p,1.0);
@@ -27,7 +44,7 @@ void main(){
   float t = clamp((ld + 0.6) / 2.6, 0.0, 1.0);
   // "starlight": the hottest colours only appear if stars can ignite (fine-tuning mission)
   float tt = mix(min(t, 0.45), t, uStar);
-  vColor = ramp(tt);
+  vColor = paletteColor(tt);
   vAlpha = 0.18 + 0.82 * t;
   float s = uSize * (0.7 + 1.1 * t * t);
   gl_PointSize = clamp(s * uPixelRatio * (120.0 / -mv.z), 1.0, 10.0 * uPixelRatio);
@@ -83,7 +100,7 @@ export class Universe3D {
     this.controls.autoRotateSpeed = 0.25;
     this.material = new THREE.ShaderMaterial({
       vertexShader: vert, fragmentShader: frag,
-      uniforms: { uSize: { value: 1.6 }, uPixelRatio: { value: this.renderer.getPixelRatio() }, uStar: { value: 1 }, uBright: { value: 0.75 } },
+      uniforms: { uSize: { value: 1.6 }, uPixelRatio: { value: this.renderer.getPixelRatio() }, uStar: { value: 1 }, uBright: { value: 0.75 }, uPalette: { value: 0 } },
       blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
     });
     const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BOX, BOX, BOX)), new THREE.LineBasicMaterial({ color: 0x223355, transparent: true, opacity: 0.5 }));

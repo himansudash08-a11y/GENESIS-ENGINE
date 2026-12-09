@@ -26,3 +26,46 @@
 - Stretch (a) CMB: toy D_ℓ shaped by eye to resemble Planck TT, with peak spacing from our θ* model; flat-sky 20° patch via 2D FFT (256², power-of-two). Clearly labelled not a Boltzmann code.
 - Stretch (b) Multiverse: separate worker runs two 40³ universes with the same seed; projected density images.
 - Stretch (c) Gallery: 12 presets that keep the current seed; "Open" replaced by "Closed & Doomed" after testing showed the dramatic recollapse case is more instructive.
+- v2: all new work in src/v2/, installed by one call from features/index.ts; existing modules only get additive hooks (events, optional params).
+- v2: ?test=1 (query string) → 17³ = 4,913 particles on a 16³ mesh; SimParams gained optional `grid` and `w` (hash writes w only when ≠ −1), so old seed URLs are bit-identical (tests/regression.test.ts).
+- v2: visual checks use scripts/shot-v2.mjs (?test=1, swiftshader flags, self-timeout 55 s, always under `timeout 60`).
+- v2 P1: tutorial auto-starts only on a true first visit (no genesis.* keys); returning users keep the classic start and can replay it from Settings/Ctrl+K.
+- v2 P1: Simple mode = new "Quick controls" panel + advanced tool buttons hidden (still in Explore/Ctrl+K). Advanced = exact original layout. First visits default to Simple.
+- v2 P1: custom tooltips appear on keyboard focus and for controls without a native title (no double tooltips); physics sliders get glossary definitions.
+- v2 P1: quality tiers change only rendering (pixel ratio/point size); particle count changes only on explicit "Apply" (keeps seed links reproducible). "High" = original rendering.
+- v2 P1: reduced motion follows the OS preference by default (accessibility over strict default); palettes via a shader uniform whose default 0 = original ramp.
+- v2 P1: panels top offset now follows the real toolbar height (fixes overlap when the toolbar wraps; identical when it does not).
+- v2 P1: v2 shortcuts use a separate listener with free keys (X explore, `,` settings, I glossary, Ctrl+K palette); E/WASD stay fly keys.
+- v2/P2: undo/redo wraps app.live/app.rebuild (one slider drag = one undo step, 800 ms merge window); replays call the originals, so nothing is recorded twice.
+- v2/P2: save slots store params + scale factor + camera; loading rebuilds from the seed and re-simulates to that a (black holes and injected dark energy are not saved, as the UI says).
+- v2/P2: the timeline is log(a) over the simulated range [0.02, 3]; inflation, first atoms and heat death sit in fixed end slots marked "outside the simulation".
+- v2/P2: bloom (UnrealBloomPass) exists only in photo mode, so the default render path is unchanged.
+- v2/P2: video uses MediaRecorder on canvas.captureStream (WebM, or MP4 on Safari); there is no GIF encoder dependency (WebM is smaller and needs no library).
+- v2/P3: science maths lives in src/v2/science/*.ts (pure, tested); panels in phase3.ts/phase3b.ts. Every view carries REAL/MODEL/APPROXIMATION tags.
+- v2/P3: Hubble diagram shows theory curves only (no remembered supernova data points, to avoid presenting approximate numbers as data); Milky Way curve uses the published Eilers et al. 2019 linear fit, tagged REAL.
+- v2/P3: "CMB from the initial fluctuations" = Sachs–Wolfe map of this box's initial potential (new panel); the v1 full-sky toy viewer is unchanged and linked.
+- v2/P3: the fate selector rebuilds the simulation with w or negative Λ (consistent from the Big Bang) instead of changing live; Big Rip destruction times use Caldwell et al. 2003, outside the simulation's resolution.
+- v2/P3: lensing uses its own WebGL context, created only while the panel is open and disposed on close.
+- v2/P3: galaxy collision is restricted N-body (test particles + 2 softened cores), labelled; no dynamical friction.
+- v2/P4: mission hints, difficulty and history live in a separate "Mission coach" overlay that reads each mission's existing score element (MutationObserver). The v1 mission panels are unchanged; v1's best-score storage is kept as is.
+- v2/P4: difficulty sets the pass mark (60/80/92) and the hint penalty (0/5/10); Hard allows 1 hint. "Hard Science" requires passing on Hard with no hints.
+- v2/P4: 32 achievements are stored in localStorage; panel opens are counted with a MutationObserver on #panels, so no v1 code changes.
+- v2/P4: daily challenge = seed and goal from the local date (age, clumpiness or halo count), measured from the user's own run; shared by copied text or a PNG card (nothing uploaded).
+- v2/P4: the script console runs a small whitelisted command language (no eval). Scenarios are JSON validated by parseScenario. Documented in docs/SCENARIOS.md.
+- v2/P4: classroom config travels in ?class=<base64url JSON> (query, not hash), so the v1 hash seed format is untouched. Locks wrap app.live/rebuild only when a class link is open.
+- v2/P4: lessons were written in English and Hindi now (Phase 6 needs Hindi lessons), with identical answer keys (tested).
+- v2/P5: museum presets that change matter or dark energy derive σ8 from "same early-universe ripples" (σ8 × growth-factor ratio) instead of keeping today's σ8 fixed. Keeping it fixed made "No dark matter" look as clumpy as ours, which is dishonest. The fate panel rebuild uses the same rule. The v1 gallery is unchanged (documented as a limitation).
+- v2/P5: the "No dark matter" exhibit uses σ8 = 0.05, a textbook order-of-magnitude estimate (baryons start from CMB-level ripples at recombination), tagged APPROXIMATION.
+- v2/P5: "stars can't ignite" uses the v1 Fine-Tuning stellar-ignition model (αs × 0.9), and only dims the view (labelled illustrative); gravity and the web are unchanged.
+- v2/P5: 4-universe multiverse = new lock-step worker (same Δln a per step, so the same a everywhere). The v1 2-universe panel is unchanged.
+- v2/P5: GIF via a ~100-line in-house encoder (web palette + Bayer dithering + LZW, round-trip tested), so no dependency.
+- v2/P5: procedural music is a separate engine from the v1 drone (off by default, Shift+M, HUD volume slider). The mapping is artistic and stated in the UI.
+- v2/P5: PWA = manifest + hand-written service worker (network-first navigations, cache-first hashed assets). Registered only in production builds and never in ?test=1. Icons are generated by scripts/make-icons.mjs (no deps).
+- v2/P6: Hindi = full translation of every t() key (tested: no missing keys, same placeholders) + bilingual glossary, epochs, lessons and achievements + a phrasebook that swaps exact label text in v2 panels, the toolbar and the HUD (only when lang ≠ en; English DOM never touched). Long science paragraphs in Phase 2–5 panels stay English (logged limitation).
+- v2/P6: adding a language = one dict file + LANGS entry (+ optional phrasebook); the framework is ready for more.
+- v2/P6: WebXR shows the box as a 2 m cube via renderer.xr + setAnimationLoop only while a session is active; when unsupported, a plain explanation is shown. Not testable headless (logged).
+- v2/P6: the performance panel (` key) shows fps, particles, worker step time, draw calls, pixel ratio, tier, GPU and memory.
+- v2/P6: WebGPU is a validation-only compute check behind ?webgpu=1 (NGP deposit compared with a CPU reference). The simulation always runs on the CPU path, so the default path is unaffected. Untested on real WebGPU hardware here (headless has no WebGPU).
+- v2/P6: the Phase 6 screenshot showed the HUD Play label untranslated: a TreeWalker skips its root text node. Fixed; the one-retry screenshot budget was already used, so it is verified by reasoning plus build.
+- Owner asked to keep the app in English: language always defaults to English on load (saved Hindi choice ignored; Hindi only via Settings for that visit or ?lang=hi); 'more languages' extra dropped.
+- v2/P7: regression pass also runs the fingerprint tests against main's own code (git worktree); identical hashes on both branches.

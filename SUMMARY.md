@@ -21,8 +21,15 @@ Tests: `npm test`. Screenshot check: `npm run build && node scripts/screenshot.m
 7. **God Tools** (`G`): drop a black hole (`B`), collide clusters (`K`), inject dark energy (`J`). Turn on sound (`V`).
 8. **Share:** the URL hash holds the seed and settings, so copying the link reproduces this exact universe.
 
+## New in v2 (quick start)
+- **Find anything:** Ctrl+K searches every action, setting and lesson; `X` opens the Explore menu; `,` opens Settings.
+- **Where to start:** `WHAT_TO_TRY_FIRST.md` is a 10-minute tour of the new features. `DEMO_SCRIPT_2MIN.md` is a 2-minute demo you can present.
+- **What changed:** `CHANGELOG.md` lists exactly what was added, and confirms that nothing existing changed.
+- **Language:** the app always opens in English.
+- **Automated checks:** `?test=1` runs a tiny 4.9k-particle universe.
+
 ## Status
-Steps 1–7 and all three stretch features are done: the CMB viewer (`C`), multiverse side-by-side (`U`) and the 12-universe gallery (`Y`). `PROGRESS.md` tracks status and `DECISIONS.md` logs design decisions.
+v1: steps 1–7 and all three stretch features are done. v2: Phases 1–7 are done (see `CHANGELOG.md`): the CMB viewer (`C`), multiverse side-by-side (`U`) and the 12-universe gallery (`Y`). `PROGRESS.md` tracks status and `DECISIONS.md` logs design decisions.
 
 ## Performance notes
 - **Simulation:** runs in a Web Worker at roughly 60–90 ms per PM step for 216k particles on a 64³ mesh. A full Big Bang → today run takes about 10–15 s at 1× speed.

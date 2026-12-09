@@ -67,11 +67,13 @@ export interface ICResult {
  * The white noise is drawn in real space from the seed, so the same seed gives the same
  * phases for every dark-matter model (fair comparisons).
  */
-export function makeInitialConditions(p: SimParams): ICResult {
-  const N = GRID, N3 = N * N * N;
+export function makeInitialConditions(p: SimParams, onProgress?: (stage: string, frac: number) => void): ICResult {
+  onProgress?.('noise', 0.1);
+  const N = p.grid ?? GRID, N3 = N * N * N;
   const rng = new RNG(p.seed);
   const re = new Float64Array(N3), im = new Float64Array(N3);
   for (let i = 0; i < N3; i++) re[i] = rng.gauss();
+  onProgress?.('fft', 0.25);
   fft3d(re, im, N, -1);
 
   const cosmo: CosmoParams = { H0: p.H0, Om: p.dm === 'mond' ? p.Om : p.Om, OL: p.OL };
@@ -103,7 +105,9 @@ export function makeInitialConditions(p: SimParams): ICResult {
       }
     }
   }
+  onProgress?.('fft', 0.45);
   for (let c = 0; c < 3; c++) fft3d(dr[c], di[c], N, 1);
+  onProgress?.('displace', 0.7);
 
   const a = p.aStart;
   const D = growthD(a, cosmo);

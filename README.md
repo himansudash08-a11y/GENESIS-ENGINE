@@ -143,3 +143,51 @@ src/sim.worker.ts  N-body worker        tests/  vitest        shots/  one Playwr
 | CMB viewer (`C`) | a toy angular power spectrum with a flat-sky Gaussian map. Peak positions follow H₀ and Ωm through the same θ* model as the Hubble mission; peak heights follow Ωb and nₛ | **not a Boltzmann code**; the shape was tuned by eye to resemble Planck |
 | Multiverse (`U`) | your universe next to a variant, run from the same seed in a second worker, shown as projected density | 40³ particles each |
 | Gallery (`Y`) | 12 preset universes, from Planck ΛCDM to Big Crunch, warm dark matter, MOND, baryons-only and more | none |
+
+---
+
+## v2 features
+
+v2 only adds things (see `CHANGELOG.md`). Old seed links reproduce bit-identical universes. The app always opens in **English**; Hindi is optional (Settings, or `?lang=hi`).
+
+**Finding things**
+- **Explore:** press `X`.
+- **Command palette:** Ctrl+K searches every action, setting, lesson and glossary term.
+- **Settings:** press `,`.
+
+**Trust tags.** Every science view carries one of three tags:
+- **REAL** means published observations or exact formulas.
+- **MODEL** means a standard physical model, computed properly within its stated assumptions.
+- **APPROXIMATION** means a deliberate simplification or illustration.
+
+### What each new feature is, and how honest it is
+| Feature | Where | What is computed | Tag and caveats |
+|---|---|---|---|
+| Tutorial, Simple/Advanced mode, tooltips, glossary, "What am I looking at?" | first visit; `,`; `I` | describes the live state (a, z, age, clumping) | text only |
+| Cosmic timeline | bottom bar, keys `1`–`8` | log(a) over the simulated range [0.02, 3]; "Go there" re-simulates to that epoch | inflation, first atoms and heat death are **outside the simulation** and say so |
+| Undo/redo, save slots, JSON, copy link | Ctrl+Z; Explore | saves store parameters, scale factor and camera | black holes and injected dark energy are not saved (the UI says so) |
+| Camera paths, photo mode | Explore; Shift+P | Catmull–Rom waypoints; bloom only in photo mode | none |
+| Matter power spectrum | Graphs | CIC deposit, deconvolved, shot noise removed, against linear P(k) | MODEL. Only ~1 decade of k is resolved; it departs from linear at high k (nonlinear) and very high k (mesh limit), and the note says which |
+| a(t), Hubble diagram | Graphs | Friedmann integration; distance modulus | MODEL. **No supernova data points are drawn**, to avoid showing remembered numbers as data |
+| Rotation curves | Graphs | the clicked halo's v(r) next to the Milky Way | the Milky Way curve is the published Eilers et al. 2019 linear fit (REAL). Simulated halos are ~1 Mpc and unresolved below ~1.5 Mpc/h |
+| Halo mass function | Graphs | FoF counts against Sheth–Tormen | MODEL; the small box gives few halos |
+| Dark-energy fate | Explore | rebuilds with w < −1 (Big Rip) or Λ < 0 (Big Crunch); rip times from Caldwell et al. 2003 | MODEL. Unbinding of planets and atoms happens far below this resolution and is computed analytically, not simulated |
+| CMB from the initial fluctuations | Explore | Sachs–Wolfe ΔT/T = −Φ/3 from this box's own initial potential, with its 2D C_ℓ | APPROXIMATION: large-angle term only, no acoustic peaks (the v1 toy viewer `C` is unchanged and linked) |
+| Gravitational waves | Explore | Peters quadrupole chirp f(τ), ISCO frequency, ringdown from Berti et al. fits, audio scaled to hearing | MODEL inspiral; merger and ringdown are a damped sinusoid at the final black hole's quasinormal frequency, not a numerical-relativity waveform (APPROXIMATION) |
+| Black-hole lensing | Explore | ray marching with the Schwarzschild photon equation x'' = −1.5 h² x / r⁵; thin disk T ∝ r^(−3/4) | APPROXIMATION: non-spinning hole, no full radiative transfer; Doppler beaming and gravitational redshift are a toggle |
+| Stellar evolution | Explore | main-sequence L(M), R(M), lifetimes, fates by mass, Salpeter IMF | MODEL: power-law fits, so ages are good to about a factor of 2 |
+| Exoplanets | Explore | Kopparapu et al. 2014 habitable zone, equilibrium temperature, Chen & Kipping mass–radius | MODEL; "habitable" means only "liquid water possible by these rules" |
+| Galaxy collision | Explore | restricted N-body (test stars plus 2 softened cores, KDK leapfrog) | APPROXIMATION: no dynamical friction or gas, so mergers take longer than in reality |
+| Powers of Ten | Explore | the camera zooms down a ladder of real sizes | the single-galaxy rung is an illustration (labelled) |
+| Missions coach, achievements, daily challenge | Explore | pass marks 60/80/92; the daily goal is measured from your own run | game mechanics, not science |
+| Learn (8 lessons, 3 questions each), classroom links, script console | Explore; `?class=` | see `docs/SCENARIOS.md` | text |
+| Universe Museum (16) | Explore | presets that change matter or dark energy keep the **same early-universe ripples** (σ8 rescaled by the growth-factor ratio) | "No dark matter" uses σ8 = 0.05, a textbook order-of-magnitude estimate (APPROXIMATION); "stars can't ignite" only dims the view (illustrative) |
+| Multiverse ×4 | Explore | up to 4 universes in a lock-step worker, same Δln a per step | 40³ particles each |
+| Video/GIF, procedural music | Explore; Shift+M | in-house GIF encoder; music follows growth, density and expansion | the music mapping is artistic |
+| PWA, WebXR, performance panel, WebGPU check | install; Explore; `` ` ``; `?webgpu=1` | WebGPU only *validates* a mass-deposit kernel against the CPU | WebXR and WebGPU are **untested on real hardware** |
+
+### v2 limitations
+- **v1 gallery (`Y`):** still keeps σ8 fixed today, so its "no dark matter" view is too clumpy. The museum version is the honest one.
+- **Translation:** long science paragraphs in the newer panels are English-only in Hindi mode.
+- **Untested on real hardware:** 60 fps on a mid-range laptop, WebXR and WebGPU. Every automated check ran in headless software rendering.
+- **Recording support:** depends on the browser's MediaRecorder; Safari produces MP4 instead of WebM.
