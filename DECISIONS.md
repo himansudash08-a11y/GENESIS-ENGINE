@@ -17,3 +17,6 @@
 - Fine-Tuning: power-law toy scalings normalised to our universe; score = failure modes discovered (12 each, 7 modes) + 16 for returning to habitability; diproton is a warning (debated), not a failure.
 - Injected dark energy keeps Ωk fixed (adds a constant to E²) instead of renormalising, so E(1) may exceed 1.
 - Great Silence: log-uniform Monte Carlo (4000 draws) per Drake factor with user centre+width; halos get 1% stellar mass; "us" marked on smallest halo as a labelled stand-in (Local Group is below resolution).
+- God tools: black hole = point mass deposited on mesh (softened, labelled); dark-energy injection via deltaOL; collision = +1000 km/s to each of two largest FoF halos.
+- Audio: synthesized drone (pitch ← H(a), filter ← σδ) + bells on halo-finder results; off by default (needs user gesture).
+- Tour: 10 on-screen steps, ~100 s auto-advance with Back/Next/Hold; shortcuts listed in a help dialog (?).

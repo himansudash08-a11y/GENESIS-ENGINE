@@ -30,7 +30,7 @@ void main(){
   vColor = ramp(tt);
   vAlpha = 0.18 + 0.82 * t;
   float s = uSize * (0.7 + 1.1 * t * t);
-  gl_PointSize = clamp(s * uPixelRatio * (120.0 / -mv.z), 1.0, 24.0);
+  gl_PointSize = clamp(s * uPixelRatio * (120.0 / -mv.z), 1.0, 10.0 * uPixelRatio);
 }`;
 
 const frag = /* glsl */ `
