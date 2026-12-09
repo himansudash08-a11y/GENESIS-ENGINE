@@ -9,8 +9,8 @@ import { ageGyr } from '../src/v2/game';
 
 describe('Universe Museum', () => {
   it('has 16 unique exhibits with valid parameters and honest notes', () => {
-    expect(MUSEUM).toHaveLength(16);
-    expect(new Set(MUSEUM.map((m) => m.id)).size).toBe(16);
+    expect(MUSEUM.length).toBeGreaterThanOrEqual(16);
+    expect(new Set(MUSEUM.map((m) => m.id)).size).toBe(MUSEUM.length);
     for (const m of MUSEUM) {
       const p = sanitizeParams({ ...DEFAULT_PARAMS, ...m.params });
       for (const [k, v] of Object.entries(m.params)) expect((p as any)[k] ?? (k === 'w' ? -1 : undefined)).toEqual(v); // nothing clamped away (w = -1 is the default and omitted)
@@ -95,5 +95,19 @@ describe('museum text numbers match the code', () => {
     const ours = analyticTimeFlatLCDM(1, 0.3153, 0.6847) * 977.8 / 67.36, it = analyticTimeFlatLCDM(1, p.Om, p.OL) * 977.8 / p.H0;
     expect(ours - it).toBeCloseTo(0.55, 1);
     expect(ex.watch).toContain('0.55 Gyr');
+  });
+});
+
+describe('extra museum exhibits', () => {
+  it('H0 = 73 exhibit: 1.07 Gyr younger, as its text says', () => {
+    const ex = MUSEUM_TEXT.find((e) => e.id === 'h0-73')!;
+    const age = analyticTimeFlatLCDM(1, 0.3153, 0.6847) * 977.8 / 73, ours = analyticTimeFlatLCDM(1, 0.3153, 0.6847) * 977.8 / 67.36;
+    expect(ours - age).toBeCloseTo(1.07, 1);
+    expect(ex.watch).toContain('12.73');
+    expect(age).toBeCloseTo(12.73, 1);
+  });
+  it('weakening dark energy (w = −0.8) has same-early-ripples σ8 below ours, because dark energy slowed growth for longer', () => {
+    const s8 = sigma8SameEarly({ Om: 0.3153, OL: 0.6847, w: -0.8 });
+    expect(s8).toBeGreaterThan(0.6); expect(s8).toBeLessThan(0.811);
   });
 });

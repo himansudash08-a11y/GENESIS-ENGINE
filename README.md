@@ -181,7 +181,7 @@ v2 only adds things (see `CHANGELOG.md`). Old seed links reproduce bit-identical
 | Powers of Ten | Explore | the camera zooms down a ladder of real sizes | the single-galaxy rung is an illustration (labelled) |
 | Missions coach, achievements, daily challenge | Explore | pass marks 60/80/92; the daily goal is measured from your own run | game mechanics, not science |
 | Learn (8 lessons, 3 questions each), classroom links, script console | Explore; `?class=` | see `docs/SCENARIOS.md` | text |
-| Universe Museum (16) | Explore | presets that change matter or dark energy keep the **same early-universe ripples** (σ8 rescaled by the growth-factor ratio) | "No dark matter" uses σ8 = 0.05, a textbook order-of-magnitude estimate (APPROXIMATION); "stars can't ignite" only dims the view (illustrative) |
+| Universe Museum (20) | Explore | presets that change matter or dark energy keep the **same early-universe ripples** (σ8 rescaled by the growth-factor ratio) | "No dark matter" uses σ8 = 0.05, a textbook order-of-magnitude estimate (APPROXIMATION); "stars can't ignite" only dims the view (illustrative) |
 | Multiverse ×4 | Explore | up to 4 universes in a lock-step worker, same Δln a per step | 40³ particles each |
 | Video/GIF, procedural music | Explore; Shift+M | in-house GIF encoder; music follows growth, density and expansion | the music mapping is artistic |
 | PWA, WebXR, performance panel, WebGPU check | install; Explore; `` ` ``; `?webgpu=1` | WebGPU only *validates* a mass-deposit kernel against the CPU | WebXR and WebGPU are **untested on real hardware** |

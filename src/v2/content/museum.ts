@@ -1,4 +1,4 @@
-/** Universe Museum: 16 one-click universes, each honestly explained (what is real, what is hypothetical). */
+/** Universe Museum: one-click universes (16 original + extras), each honestly explained (what is real, what is hypothetical). */
 import type { SimParams } from '../../physics/params';
 import type { Constants } from '../../science/finetune';
 import type { Trust } from '../ui2';
@@ -47,6 +47,14 @@ export const MUSEUM: Exhibit[] = [
     what: 'Half of all matter is ordinary (Ωb = 0.15 instead of 0.049).', watch: 'Small-scale growth is suppressed (baryons could not clump before recombination). The CMB viewers show stronger odd acoustic peaks.', honest: 'The baryon effect enters only through the BBKS/Sugiyama transfer function; no baryon acoustic wiggles and no gas physics in the simulation.' },
   { id: 'blue', icon: '🔵', name: 'Blue-tilted ripples', hi: 'नीला झुकाव', params: { H0: 67.36, Om: 0.3153, Ob: 0.0493, OL: 0.6847, ns: 1.2, dm: 'cdm', w: -1 }, trust: 'MODEL',
     what: 'Extra small-scale power from inflation (nₛ = 1.2 instead of 0.965).', watch: 'A swarm of small halos forms early.', honest: 'Planck measures nₛ = 0.965 ± 0.004: slightly red, a key prediction of simple inflation models.' },
+  { id: 'thawing', icon: '🌅', name: 'Weakening dark energy (w = −0.8)', hi: 'कमज़ोर होती डार्क एनर्जी', params: { H0: 67.36, Om: 0.3153, Ob: 0.0493, OL: 0.6847, dm: 'cdm', w: -0.8 }, trust: 'MODEL',
+    what: 'Dark energy whose density slowly thins as space expands (w = −0.8 instead of exactly −1).', watch: 'Expansion still accelerates, but more gently; the far future is a little less empty than ours.', honest: 'Recent BAO and supernova results (DESI 2024–25) hint that dark energy may evolve with time; the evidence is not yet decisive. A constant w = −0.8 is a simplification of that idea.' },
+  { id: 'hot-dm', icon: '♨', name: 'Hot dark matter (neutrino-like)', hi: 'गर्म (हॉट) डार्क मैटर', params: { H0: 67.36, Om: 0.3153, Ob: 0.0493, OL: 0.6847, dm: 'wdm', wdmKeV: 0.05, w: -1 }, trust: 'APPROXIMATION',
+    what: 'Dark matter so light and fast that it streams out of every small clump, as neutrinos would.', watch: 'Small halos are missing; only big filaments and clusters form, and later (top-down formation).', honest: 'Ruled out as the main dark matter in the 1980s by exactly this lack of small structure. Modelled with the warm-dark-matter cutoff at 0.05 keV; real neutrinos are lighter still. Neutrinos do exist, but make up at most ~1% of matter.' },
+  { id: 'h0-73', icon: '📐', name: 'H₀ = 73, nothing else changed', hi: 'H₀ = 73, बाकी सब वही', params: { H0: 73, Om: 0.3153, Ob: 0.0493, OL: 0.6847, dm: 'cdm', w: -1 }, trust: 'MODEL',
+    what: 'Take the local distance-ladder value of H₀ at face value and keep every other Planck number.', watch: 'The universe is ~1.07 Gyr younger (12.73 vs 13.80 Gyr), but the web looks the same: H₀ mostly rescales time.', honest: 'This is not a fix. With Ωm and the early universe unchanged, this universe\'s CMB peaks would sit in the wrong place. That is why the Hubble tension is hard; compare “The Hubble tension solved”.' },
+  { id: 'red', icon: '🔴', name: 'Red-tilted ripples', hi: 'लाल झुकाव', params: { H0: 67.36, Om: 0.3153, Ob: 0.0493, OL: 0.6847, ns: 0.85, dm: 'cdm', w: -1 }, trust: 'MODEL',
+    what: 'Less small-scale power from inflation (nₛ = 0.85 instead of 0.965).', watch: 'Fewer small halos; small-scale structure forms later and the web looks smoother.', honest: 'Planck measures nₛ = 0.965 ± 0.004; 0.85 is ruled out. Compare with “Blue-tilted ripples”.' },
   { id: 'empty', icon: '🫥', name: 'Nearly empty', hi: 'लगभग खाली', params: { Om: 0.05, Ob: 0.01, OL: 0, dm: 'cdm', w: -1 }, trust: 'MODEL',
     what: 'Very little matter and no dark energy: an open universe that coasts (close to the empty Milne universe).', watch: 'Gravity hardly matters; the box stays almost smooth while expansion coasts at a constant rate.', honest: 'Ruled out, but a useful reference: the Hubble diagram graph compares every universe with this coasting case.' },
 ];
@@ -63,4 +71,4 @@ export function sigma8SameEarly(p: { Om: number; OL: number; w?: number }, ours 
   return ours.sigma8 * (growthD(aE, c(ours)) / growthD(aE, c(p)));
 }
 /** Exhibits whose σ8 is derived from "same early ripples" rather than set directly. */
-export const SAME_EARLY = new Set(['de3', 'rip', 'crunch', 'eds', 'closed', 'empty', 'hubble-solved']);
+export const SAME_EARLY = new Set(['thawing', 'de3', 'rip', 'crunch', 'eds', 'closed', 'empty', 'hubble-solved']);

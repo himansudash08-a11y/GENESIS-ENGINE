@@ -19,7 +19,7 @@ export function installPhase5(ctx: V2Ctx) {
   pwa(ctx);
 }
 
-// ------------------------------------------------------------------ Universe Museum (16 presets)
+// ------------------------------------------------------------------ Universe Museum
 function museum({ v2 }: V2Ctx) {
   const { app } = v2;
   const P = new Panel('v2-museum', 'Universe Museum', 'center');
@@ -56,13 +56,13 @@ function museum({ v2 }: V2Ctx) {
   });
   app.on('rebuild', () => { /* any other rebuild ends the "dim" look */ setTimeout(() => { if (dimmed !== null && !detail.textContent?.includes('ignite')) restoreLook(); }, 0); });
   P.body.append(
-    el('p', {}, 'Sixteen universes, one click each. Every exhibit keeps your current seed, so the same initial ripples grow under different laws. Each one says plainly what is measured, what is a model and what is pure “what if”.'),
+    el('p', {}, `${MUSEUM.length} universes, one click each. Every exhibit keeps your current seed, so the same initial ripples grow under different laws. Each one says plainly what is measured, what is a model and what is pure “what if”.`),
     grid, detail,
   );
   const hide = P.hide.bind(P);
   P.hide = () => hide();
-  v2.explore({ id: 'museum', icon: '🏛', label: () => (getLang() === 'hi' ? 'ब्रह्मांड संग्रहालय' : 'Universe Museum (16)'), group: 'Content & sharing', open: () => P.show() });
-  v2.addCommand({ id: 'museum', label: '🏛 Universe Museum: 16 one-click universes', cat: 'panel', keywords: 'presets gallery examples', run: () => P.show() });
+  v2.explore({ id: 'museum', icon: '🏛', label: () => (getLang() === 'hi' ? 'ब्रह्मांड संग्रहालय' : `Universe Museum (${MUSEUM.length})`), group: 'Content & sharing', open: () => P.show() });
+  v2.addCommand({ id: 'museum', label: `🏛 Universe Museum: ${MUSEUM.length} one-click universes`, cat: 'panel', keywords: 'presets gallery examples', run: () => P.show() });
   MUSEUM.forEach((x) => v2.addCommand({ id: 'museum.' + x.id, label: `🏛 ${x.name}`, cat: 'preset', keywords: 'preset museum ' + x.what, run: () => { P.show(); open(x); } }));
 }
 

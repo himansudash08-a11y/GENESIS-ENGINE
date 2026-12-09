@@ -55,7 +55,7 @@ The v1 physics, controls, visuals and the `#` URL seed format are unchanged; the
 - A JSON scenario format and a script console. The format is documented in `docs/SCENARIOS.md`.
 
 **Content and sharing (Phase 5)**
-- The Universe Museum: 16 one-click exhibits, each explained.
+- The Universe Museum: 20 one-click exhibits, each explained (16 from the brief, plus weakening dark energy, hot dark matter, "H₀ = 73, nothing else changed" and red-tilted ripples).
 - 4-universe multiverse with lock-step time.
 - WebM and GIF recording of the current view.
 - Procedural music driven by the simulation (Shift+M), with volume and mute.

@@ -71,3 +71,4 @@
 - v2/P7: regression pass also runs the fingerprint tests against main's own code (git worktree); identical hashes on both branches.
 - v2 polish 1 (visual): out-of-simulation timeline epochs moved to a row below the bar (labels collided); focus tooltips only during keyboard navigation (one showed on load); Explore groups ordered by importance, glossary moved into 'Play & learn'.
 - v2 polish 2 (honesty audit): fixed epoch ages (z=3 is ~2.2 Gyr, not 1.5; a=3 is ~32 Gyr, not 37), 'Today' card (DE/matter equality ~3.6 Gyr ago, acceleration ~6 Gyr ago), Big Rip ~23 Gyr (was ~20), Hubble-solved age gap 0.55 Gyr (was 0.8). Each number now has a test tying it to the code.
+- v2 extra (c): 4 more museum exhibits (w = −0.8 with the DESI hint labelled not decisive; hot DM as a 0.05 keV cutoff, APPROXIMATION; H0 = 73 alone, showing why it is not a fix; red tilt ns 0.85). Museum counts are computed, not hard-coded.
