@@ -7,7 +7,8 @@ export interface CosmoParams {
   H0: number; // km/s/Mpc
   Om: number; // total matter (dark + baryons)
   OL: number; // dark energy (cosmological constant)
-  Or?: number; // radiation (default 9e-5)
+  Or?: number; // radiation (default 0)
+  Ok?: number; // curvature override (default 1 - Om - OL - Or); used when dark energy is injected
 }
 
 /** 1/H0 in Gyr for H0 in km/s/Mpc: 977.8 / H0 */
@@ -15,7 +16,7 @@ export const hubbleTimeGyr = (H0: number) => 977.792 / H0;
 
 export function E(a: number, p: CosmoParams): number {
   const Or = p.Or ?? 0;
-  const Ok = 1 - p.Om - p.OL - Or;
+  const Ok = p.Ok ?? 1 - p.Om - p.OL - Or;
   const v = Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + p.OL;
   return Math.sqrt(Math.max(v, 1e-12));
 }

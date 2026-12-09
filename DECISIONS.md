@@ -11,3 +11,8 @@
 - Halo finder: FoF b=0.2, ≥20 particles, cell list (≤128^3 cells) + union-find in the worker; auto-run every 10 steps.
 - Rotation curves in the inspector are spherical averages of sim particles; "visible only" curve = all-matter × sqrt(Ωb/Ωm) (labelled).
 - Playwright: default chromium launch (swiftshader flags hung headless run); one screenshot per step saved to shots/.
+- Missions use galaxy-scale/analytic models (sim can't resolve galaxies); each labelled APPROX with its formula.
+- Missing Mass score: flatness vs BTFR (A=47) over 3 galaxy sizes × cosmic-evidence factor (CDM 1, WDM<3keV 0.7, MOND 0.4, none 0.2). Added "feedback slope" knob (abundance matching) so CDM can fit honestly.
+- Hubble Tension: θ* calibrated to Planck 2018 best fit; fixes = early-dark-energy r_s shrink, ladder calibration bias, Ωm; judgement-based plausibility penalties shown explicitly.
+- Fine-Tuning: power-law toy scalings normalised to our universe; score = failure modes discovered (12 each, 7 modes) + 16 for returning to habitability; diproton is a warning (debated), not a failure.
+- Injected dark energy keeps Ωk fixed (adds a constant to E²) instead of renormalising, so E(1) may exceed 1.

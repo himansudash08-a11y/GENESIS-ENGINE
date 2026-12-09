@@ -17,7 +17,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .panel[hidden] { display: none; }
 .panel-left { left: 10px; }
 .panel-right { right: 10px; width: 360px; }
-.panel-center { left: 50%; transform: translateX(-50%); width: min(820px, 96vw); }
+.panel-center { left: 50%; transform: translateX(-50%); width: min(820px, 96vw); bottom: auto; max-height: calc(100vh - 150px); }
 .panel header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .panel h2 { margin: 0; font-size: 14px; letter-spacing: .04em; }
 .panel h3 { margin: 12px 0 4px; font-size: 13px; color: var(--acc); }

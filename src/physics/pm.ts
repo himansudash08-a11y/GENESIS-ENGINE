@@ -60,7 +60,8 @@ export class PMSim {
   }
 
   cosmo(): CosmoParams {
-    return { H0: this.params.H0, Om: effectiveOm(this.params), OL: this.params.OL + this.deltaOL };
+    const Om = effectiveOm(this.params);
+    return { H0: this.params.H0, Om, OL: this.params.OL + this.deltaOL, Ok: 1 - Om - this.params.OL };
   }
 
   /** CIC deposit of particles (+ bodies) into rho as density contrast. */
