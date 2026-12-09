@@ -11,6 +11,6 @@
 - [x] Phase 5 content & sharing (museum 16, multiverse 4, WebM+GIF, music, PWA)
 - [x] Phase 6 reach (Hindi everywhere for labels + content, WebXR, perf panel, WebGPU check flag)
 - [x] Phase 7 docs + regression + merge to main
-- [ ] Polish loops + extras
+- [x] Polish loops (visual + scientific honesty audit) + extras (wizard, 4 more museum exhibits; more languages dropped: owner wants English)
 
 NEXT STEP: done. v2 phases 1–7, both polish loops, the wizard and 4 extra museum exhibits are complete and merged to main. More languages were dropped at the owner's request (app stays English). Possible future work: real-GPU fps measurement, WebXR/WebGPU on real hardware.
