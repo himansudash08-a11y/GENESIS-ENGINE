@@ -20,8 +20,8 @@ export function universePanel(app: App): Panel {
   const mark = (k: string, v: number | string) => { pending[k] = v; needsRebuild.hidden = false; };
 
   const sH0 = slider({ label: 'H₀ (km/s/Mpc)', min: 50, max: 90, step: 0.1, value: p.H0, fmt: (v) => v.toFixed(1), onInput: (v) => { app.live({ H0: v }); chart(); }, note: 'Live. Sets the clock (age in Gyr) and the MOND scale conversion.' });
-  const sOm = slider({ label: 'Ωm (matter)', min: 0.05, max: 1, step: 0.01, value: p.Om, fmt: (v) => v.toFixed(2), onInput: (v) => { app.live({ Om: v }); chart(); }, note: 'Live: gravity strength of existing matter changes from now on.' });
-  const sOL = slider({ label: 'ΩΛ (dark energy)', min: -0.5, max: 2, step: 0.01, value: p.OL, fmt: (v) => v.toFixed(2), onInput: (v) => { app.live({ OL: v }); chart(); }, note: 'Live. Ωk = 1 − Ωm − ΩΛ (curvature) follows automatically.' });
+  const sOm = slider({ label: 'Ωm (matter)', min: 0.05, max: 1, step: 0.01, value: p.Om, fmt: (v) => v.toFixed(2), onInput: (v) => { app.live({ Om: v }); chart(); }, note: 'Live: gravity of existing matter changes from now on (geometry kept).' });
+  const sOL = slider({ label: 'ΩΛ (dark energy)', min: -0.5, max: 2, step: 0.01, value: p.OL, fmt: (v) => v.toFixed(2), onInput: (v) => { app.live({ OL: v }); chart(); }, note: 'Live. Curvature Ωk = 1 − Ωm − ΩΛ is set when you rebuild; live changes keep the geometry and change H(a) from now on.' });
   const sS8 = slider({ label: 'σ₈ (initial lumpiness)', min: 0.2, max: 2, step: 0.01, value: p.sigma8, fmt: (v) => v.toFixed(2), onInput: (v) => mark('sigma8', v) });
   const sNs = slider({ label: 'nₛ (spectral tilt)', min: 0.8, max: 1.2, step: 0.005, value: p.ns, fmt: (v) => v.toFixed(3), onInput: (v) => mark('ns', v) });
   const sW = slider({ label: 'WDM particle mass (keV)', min: 0.05, max: 3, step: 0.05, value: p.wdmKeV, fmt: (v) => v.toFixed(2), onInput: (v) => mark('wdmKeV', v) });
@@ -35,7 +35,7 @@ export function universePanel(app: App): Panel {
 
   const cv = el('canvas', { class: 'chart', role: 'img', 'aria-label': 'Scale factor a versus cosmic time' });
   function chart() {
-    const q = { H0: app.params.H0, Om: app.params.dm === 'mond' ? app.params.Ob : app.params.Om, OL: app.params.OL + app.state.deltaOL };
+    const q = { H0: app.params.H0, Om: app.params.dm === 'mond' ? app.params.Ob : app.params.Om, OL: app.params.OL + app.state.deltaOL, Ok: app.state.Ok };
     const h = scaleFactorHistory(q, 3, 300);
     const flat = scaleFactorHistory({ H0: 67.7, Om: 0.31, OL: 0.69 }, 3, 300);
     lineChart(cv, [

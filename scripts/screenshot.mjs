@@ -7,6 +7,7 @@ try { pw = require('playwright'); } catch { pw = require(require('child_process'
 const out = process.argv[2] ?? 'shots/shot.png';
 const targetA = +(process.argv[3] ?? 0.6);
 const extra = process.argv[4] ?? '';
+const waitMs = +(process.argv[5] ?? 2500);
 const srv = spawn('npx', ['vite', 'preview', '--port', '4317', '--strictPort'], { stdio: 'ignore', detached: false });
 await new Promise((r) => setTimeout(r, 2500));
 const browser = await pw.chromium.launch();
@@ -20,7 +21,7 @@ try {
   await page.evaluate(() => { window.genesis.dlna = 0.05; window.genesis.setPlaying(true); });
   await page.waitForFunction((a) => window.genesis.state.a >= a, targetA, { timeout: 240000 });
   await page.evaluate(() => window.genesis.setPlaying(false));
-  if (extra) { await page.evaluate(extra); await page.waitForTimeout(2500); }
+  if (extra) { await page.evaluate(extra); await page.waitForTimeout(waitMs); }
   await page.waitForTimeout(800);
   await page.screenshot({ path: out });
   console.log('saved', out, 'a=', await page.evaluate(() => window.genesis.state.a), 'errors:', errors.length ? errors : 'none');

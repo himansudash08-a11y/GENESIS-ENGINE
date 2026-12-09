@@ -16,8 +16,9 @@ export type ToWorker =
 
 export type FromWorker =
   | { type: 'ready'; n: number; ms: number }
-  | { type: 'state'; pos: Float32Array; dens: Float32Array; a: number; sigma: number; steps: number; bodies: number[][]; E: number; deltaOL: number }
+  | { type: 'state'; pos: Float32Array; dens: Float32Array; a: number; sigma: number; steps: number; bodies: number[][]; E: number; deltaOL: number; Ok: number }
   | { type: 'timing'; ms: number }
   | { type: 'halos'; halos: HaloInfo[]; a: number }
   | { type: 'rotcurve'; id: number; r: number[]; v: number[] }
-  | { type: 'notice'; text: string };
+  | { type: 'notice'; text: string }
+  | { type: 'halt' };

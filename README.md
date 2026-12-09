@@ -136,3 +136,10 @@ src/features/  UI panels: universe, dark matter lab, missions, great silence, go
 src/render/    scene.ts (Three.js point cloud + markers)
 src/sim.worker.ts  N-body worker        tests/  vitest        shots/  one Playwright screenshot per step
 ```
+
+## Stretch features
+| Feature | What it does | Approximation |
+|---|---|---|
+| CMB viewer (`C`) | a toy angular power spectrum with a flat-sky Gaussian map. Peak positions follow H₀ and Ωm through the same θ* model as the Hubble mission; peak heights follow Ωb and nₛ | **not a Boltzmann code**; the shape was tuned by eye to resemble Planck |
+| Multiverse (`U`) | your universe next to a variant, run from the same seed in a second worker, shown as projected density | 40³ particles each |
+| Gallery (`Y`) | 12 preset universes, from Planck ΛCDM to Big Crunch, warm dark matter, MOND, baryons-only and more | none |

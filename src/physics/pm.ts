@@ -8,7 +8,7 @@
  * function ν(y) = 1/(1 - exp(-√y)), y = |g_N|/a0 — not a real field-theory MOND solver.
  */
 import { fft3d } from './fft';
-import { E, CosmoParams } from './cosmology';
+import { E, E2, CosmoParams } from './cosmology';
 import { GRID, SimParams, effectiveOm } from './params';
 import { makeInitialConditions, wrap } from './ic';
 
@@ -24,6 +24,8 @@ export class PMSim {
   bodies: Body[] = [];
   /** extra dark-energy density added by the "inject dark energy" tool */
   deltaOL = 0;
+  /** spatial curvature, fixed when the universe is built; live changes to Ωm/ΩΛ do not change geometry */
+  ok0: number;
   rho: Float64Array; // density contrast δ after last force calc
   private re: Float64Array;
   private im: Float64Array;
@@ -43,6 +45,7 @@ export class PMSim {
     const init = ic ?? makeInitialConditions(params);
     this.pos = init.pos; this.mom = init.mom; this.a = init.a;
     this.n = this.pos.length / 3;
+    this.ok0 = 1 - effectiveOm(params) - params.OL;
     const N3 = this.N ** 3;
     this.rho = new Float64Array(N3);
     this.re = new Float64Array(N3); this.im = new Float64Array(N3);
@@ -61,7 +64,7 @@ export class PMSim {
 
   cosmo(): CosmoParams {
     const Om = effectiveOm(this.params);
-    return { H0: this.params.H0, Om, OL: this.params.OL + this.deltaOL, Ok: 1 - Om - this.params.OL };
+    return { H0: this.params.H0, Om, OL: this.params.OL + this.deltaOL, Ok: this.ok0 };
   }
 
   /** CIC deposit of particles (+ bodies) into rho as density contrast. */
@@ -188,6 +191,13 @@ export class PMSim {
     const x = this.pos, m = this.mom;
     for (let i = 0; i < x.length; i++) x[i] = wrap(x[i] + D * m[i]);
     for (const b of this.bodies) { b.x = wrap(b.x + D * b.px); b.y = wrap(b.y + D * b.py); b.z = wrap(b.z + D * b.pz); }
+  }
+
+  /** False if the universe reaches maximum expansion before a·e^dlna (recollapse; the a-based integrator stops there). */
+  canStep(dlna: number): boolean {
+    const c = this.cosmo(), a1 = this.a * Math.exp(dlna);
+    for (let i = 1; i <= 8; i++) if (E2(this.a + ((a1 - this.a) * i) / 8, c) < 1e-3) return false;
+    return true;
   }
 
   /** Advance by Δln a. */

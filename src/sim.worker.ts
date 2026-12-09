@@ -23,7 +23,7 @@ function snapshot() {
   for (let i = 0; i < n; i++) d[i] = sim.densityAt(p[3 * i], p[3 * i + 1], p[3 * i + 2]);
   post({
     type: 'state', pos: buf.pos, dens: buf.dens, a: sim.a, sigma: sim.sigmaDelta, steps: sim.steps,
-    bodies: sim.bodies.map((b) => [b.x, b.y, b.z, b.m]), E: E(sim.a, sim.cosmo()), deltaOL: sim.deltaOL,
+    bodies: sim.bodies.map((b) => [b.x, b.y, b.z, b.m]), E: E(sim.a, sim.cosmo()), deltaOL: sim.deltaOL, Ok: sim.ok0,
   }, [buf.pos.buffer, buf.dens.buffer]);
 }
 
@@ -53,7 +53,10 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     case 'step': {
       if (!sim) return;
       const t0 = performance.now();
-      for (let i = 0; i < m.count; i++) { if (sim.a < m.aMax) sim.step(m.dlna); }
+      for (let i = 0; i < m.count; i++) {
+        if (!sim.canStep(m.dlna)) { post({ type: 'notice', text: `Expansion stops at a ≈ ${sim.a.toFixed(2)} (H = 0). This universe now recollapses toward a Big Crunch. The simulation uses a as its clock, so it halts here.` }); post({ type: 'halt' }); break; }
+        if (sim.a < m.aMax) sim.step(m.dlna);
+      }
       post({ type: 'timing', ms: (performance.now() - t0) / m.count });
       snapshot();
       break;

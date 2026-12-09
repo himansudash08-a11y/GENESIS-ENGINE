@@ -4,7 +4,7 @@ import { timeOfA, hubbleTimeGyr } from './physics/cosmology';
 import type { FromWorker, ToWorker, HaloInfo } from './protocol';
 import { toast } from './ui/ui';
 
-export interface SimState { a: number; sigma: number; steps: number; bodies: number[][]; E: number; deltaOL: number; tGyr: number }
+export interface SimState { a: number; sigma: number; steps: number; bodies: number[][]; E: number; deltaOL: number; tGyr: number; Ok: number }
 
 type Listener<T> = (v: T) => void;
 
@@ -16,7 +16,7 @@ export class App {
   playing = false;
   dlna = 0.02;
   aMax = 3;
-  state: SimState = { a: 0.02, sigma: 0, steps: 0, bodies: [], E: 1, deltaOL: 0, tGyr: 0 };
+  state: SimState = { a: 0.02, sigma: 0, steps: 0, bodies: [], E: 1, deltaOL: 0, tGyr: 0, Ok: 0 };
   halos: HaloInfo[] = [];
   selected: HaloInfo | null = null;
   stepMs = 0;
@@ -57,8 +57,8 @@ export class App {
       case 'state': {
         this.view.setParticles(m.pos, m.dens);
         this.view.setBodies(m.bodies);
-        const tGyr = timeOfA(m.a, { H0: this.params.H0, Om: this.params.dm === 'mond' ? this.params.Ob : this.params.Om, OL: this.params.OL + m.deltaOL }, 400) * hubbleTimeGyr(this.params.H0);
-        this.state = { a: m.a, sigma: m.sigma, steps: m.steps, bodies: m.bodies, E: m.E, deltaOL: m.deltaOL, tGyr };
+        const tGyr = timeOfA(m.a, { H0: this.params.H0, Om: this.params.dm === 'mond' ? this.params.Ob : this.params.Om, OL: this.params.OL + m.deltaOL, Ok: m.Ok }, 400) * hubbleTimeGyr(this.params.H0);
+        this.state = { a: m.a, sigma: m.sigma, steps: m.steps, bodies: m.bodies, E: m.E, deltaOL: m.deltaOL, tGyr, Ok: m.Ok };
         this.growth.push({ a: m.a, sigma: m.sigma });
         this.send({ type: 'return', pos: m.pos, dens: m.dens }, [m.pos.buffer, m.dens.buffer]);
         this.pending = false;
@@ -75,7 +75,11 @@ export class App {
         this.emit('rotcurve', m);
         break;
       case 'notice':
-        toast(m.text);
+        toast(m.text, 6000);
+        break;
+      case 'halt':
+        this.playing = false;
+        this.emit('playing', false);
         break;
     }
   }

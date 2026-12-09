@@ -22,7 +22,7 @@ Tests: `npm test`. Screenshot check: `npm run build && node scripts/screenshot.m
 8. **Share:** the URL hash holds the seed and settings, so copying the link reproduces this exact universe.
 
 ## Status
-Core steps 1–7 are done. For stretch features, see `PROGRESS.md`. Design decisions are in `DECISIONS.md`.
+Steps 1–7 and all three stretch features are done: the CMB viewer (`C`), multiverse side-by-side (`U`) and the 12-universe gallery (`Y`). `PROGRESS.md` tracks status and `DECISIONS.md` logs design decisions.
 
 ## Performance notes
 - **Simulation:** runs in a Web Worker at roughly 60–90 ms per PM step for 216k particles on a 64³ mesh. A full Big Bang → today run takes about 10–15 s at 1× speed.

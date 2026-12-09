@@ -21,3 +21,8 @@
 - Audio: synthesized drone (pitch ← H(a), filter ← σδ) + bells on halo-finder results; off by default (needs user gesture).
 - Tour: 10 on-screen steps, ~100 s auto-advance with Back/Next/Hold; shortcuts listed in a help dialog (?).
 - Tests: Poisson and growth tests use 64^3 particles (one per cell); 16^3 on a 64^3 mesh is shot-noise dominated (first attempt failed for that reason, not a physics bug).
+- Live Ωm/ΩΛ changes keep the build-time curvature Ωk fixed (the first version recomputed Ωk, which made H² < 0 mid-run); geometry changes only on rebuild.
+- The a-based integrator cannot pass H = 0: the worker detects E² ≤ 0 ahead and halts with an explanation (Big Crunch / closed presets).
+- Stretch (a) CMB: toy D_ℓ shaped by eye to resemble Planck TT, with peak spacing from our θ* model; flat-sky 20° patch via 2D FFT (256², power-of-two). Clearly labelled not a Boltzmann code.
+- Stretch (b) Multiverse: separate worker runs two 40³ universes with the same seed; projected density images.
+- Stretch (c) Gallery: 12 presets that keep the current seed; "Open" replaced by "Closed & Doomed" after testing showed the dramatic recollapse case is more instructive.

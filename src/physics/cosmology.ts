@@ -14,6 +14,13 @@ export interface CosmoParams {
 /** 1/H0 in Gyr for H0 in km/s/Mpc: 977.8 / H0 */
 export const hubbleTimeGyr = (H0: number) => 977.792 / H0;
 
+/** Raw E² (can be negative past a turnaround — i.e. that a is never reached). */
+export function E2(a: number, p: CosmoParams): number {
+  const Or = p.Or ?? 0;
+  const Ok = p.Ok ?? 1 - p.Om - p.OL - Or;
+  return Or / (a * a * a * a) + p.Om / (a * a * a) + Ok / (a * a) + p.OL;
+}
+
 export function E(a: number, p: CosmoParams): number {
   const Or = p.Or ?? 0;
   const Ok = p.Ok ?? 1 - p.Om - p.OL - Or;
