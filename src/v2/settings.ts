@@ -64,6 +64,9 @@ export class SettingsStore {
     let stored: unknown = null;
     try { stored = JSON.parse(storage?.getItem(KEY) ?? 'null'); } catch { stored = null; }
     this.s = mergeSettings(defaultSettings(env), stored);
+    // Owner's request: always open in English. A stored language choice is ignored on load;
+    // another language applies only when chosen in this visit or asked for with ?lang= in the URL.
+    this.s.lang = env.lang ?? 'en';
   }
   get<K extends keyof Settings>(k: K): Settings[K] { return this.s[k]; }
   set<K extends keyof Settings>(k: K, v: Settings[K]) {

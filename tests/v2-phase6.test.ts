@@ -39,3 +39,17 @@ describe('WebGPU check reference', () => {
     expect(c[(3 * 4 + 2) * 4 + 2]).toBe(1); // x = -0.01 wraps to 0.99
   });
 });
+
+import { SettingsStore } from '../src/v2/settings';
+describe('language default', () => {
+  it('always opens in English even if Hindi was saved earlier', () => {
+    const mem: Record<string, string> = {};
+    const storage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } };
+    const a = new SettingsStore(storage, { firstVisit: false, prefersReducedMotion: false });
+    a.set('lang', 'hi');
+    const b = new SettingsStore(storage, { firstVisit: false, prefersReducedMotion: false });
+    expect(b.get('lang')).toBe('en');
+    const c = new SettingsStore(storage, { firstVisit: false, prefersReducedMotion: false, lang: 'hi' });
+    expect(c.get('lang')).toBe('hi');
+  });
+});
