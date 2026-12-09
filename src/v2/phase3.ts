@@ -10,6 +10,7 @@ import { fft3d } from '../physics/fft';
 import { BOX_MPC_H, GRID, SimParams } from '../physics/params';
 import { diskV, nfwV } from '../science/galaxy';
 import { seekTo } from './seek';
+import { sigma8SameEarly } from './content/museum';
 import { installPhase3b } from './phase3b';
 
 export function installPhase3(ctx: V2Ctx) {
@@ -201,10 +202,13 @@ function fatePanel({ v2 }: V2Ctx) {
   const applyToSim = () => {
     const p = params();
     const change: Partial<SimParams> = choice === 'crunch' ? { OL: OLc, w: -1 } : choice === 'rip' ? { OL: p.OL, w } : { OL: p.OL, w: -1 };
+    // keep the early-universe ripples fixed (as the CMB would), not today's σ8: rescale by the growth-factor ratio
+    const base = { Om: p.Om, OL: app.params.OL, w: app.params.w };
+    change.sigma8 = Math.round(app.params.sigma8 * (sigma8SameEarly({ Om: p.Om, OL: change.OL!, w: change.w }) / sigma8SameEarly(base)) * 1000) / 1000;
     app.rebuild(change);
     const once = () => { app.off('ready', once); app.setPlaying(true); };
     app.on('ready', once);
-    toast(choice === 'crunch' ? 'Rebuilt with negative Λ. Watch expansion slow; the simulation stops at turnaround.' : choice === 'rip' ? 'Rebuilt with phantom dark energy. Expansion runs away and structure growth freezes.' : 'Rebuilt with a cosmological constant.', 5000);
+    toast(`σ₈ → ${change.sigma8} (same early ripples). ` + (choice === 'crunch' ? 'Rebuilt with negative Λ. Watch expansion slow; the simulation stops at turnaround.' : choice === 'rip' ? 'Rebuilt with phantom dark energy. Expansion runs away and structure growth freezes.' : 'Rebuilt with a cosmological constant.'), 6000);
     v2.track('fate', choice);
   };
   P.body.append(
