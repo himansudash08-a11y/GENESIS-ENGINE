@@ -77,3 +77,23 @@ describe('same-early-ripples normalisation', () => {
     for (const id of SAME_EARLY) expect(MUSEUM.some((m) => m.id === id)).toBe(true);
   });
 });
+
+import { ripTime } from '../src/v2/science/fate';
+import { analyticTimeFlatLCDM } from '../src/physics/cosmology';
+import { MUSEUM as MUSEUM_TEXT } from '../src/v2/content/museum';
+describe('museum text numbers match the code', () => {
+  it('Big Rip exhibit: rip ≈ 23 Gyr from now', () => {
+    const ex = MUSEUM_TEXT.find((e) => e.id === 'rip')!;
+    const p = ex.params as any;
+    const gyr = ripTime({ H0: p.H0, Om: p.Om, OL: p.OL, w: p.w } as any)! * 977.8 / p.H0;
+    expect(gyr).toBeGreaterThan(22); expect(gyr).toBeLessThan(24);
+    expect(ex.watch).toContain('~23 Gyr');
+  });
+  it('Hubble-solved exhibit: ~0.55 Gyr younger than ours', () => {
+    const ex = MUSEUM_TEXT.find((e) => e.id === 'hubble-solved')!;
+    const p = ex.params as any;
+    const ours = analyticTimeFlatLCDM(1, 0.3153, 0.6847) * 977.8 / 67.36, it = analyticTimeFlatLCDM(1, p.Om, p.OL) * 977.8 / p.H0;
+    expect(ours - it).toBeCloseTo(0.55, 1);
+    expect(ex.watch).toContain('0.55 Gyr');
+  });
+});

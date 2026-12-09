@@ -70,3 +70,4 @@
 - Owner asked to keep the app in English: language always defaults to English on load (saved Hindi choice ignored; Hindi only via Settings for that visit or ?lang=hi); 'more languages' extra dropped.
 - v2/P7: regression pass also runs the fingerprint tests against main's own code (git worktree); identical hashes on both branches.
 - v2 polish 1 (visual): out-of-simulation timeline epochs moved to a row below the bar (labels collided); focus tooltips only during keyboard navigation (one showed on load); Explore groups ordered by importance, glossary moved into 'Play & learn'.
+- v2 polish 2 (honesty audit): fixed epoch ages (z=3 is ~2.2 Gyr, not 1.5; a=3 is ~32 Gyr, not 37), 'Today' card (DE/matter equality ~3.6 Gyr ago, acceleration ~6 Gyr ago), Big Rip ~23 Gyr (was ~20), Hubble-solved age gap 0.55 Gyr (was 0.8). Each number now has a test tying it to the code.

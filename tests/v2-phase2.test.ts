@@ -69,3 +69,22 @@ describe('v2 phase 2: timeline axis and camera spline', () => {
     expect(easeInOut(0)).toBe(0); expect(easeInOut(1)).toBe(1); expect(easeInOut(0.5)).toBeCloseTo(0.5);
   });
 });
+
+import { EPOCHS } from '../src/v2/science/epochs';
+import { analyticTimeFlatLCDM } from '../src/physics/cosmology';
+describe('epoch labels match the Friedmann solution (Planck 2018)', () => {
+  const Om = 0.3153, OL = 0.6847, H0 = 67.36, hubbleGyr = 977.8 / H0;
+  const toYears = (w: string) => { const m = w.match(/~([\d.]+)\s*(million|billion)/); return m ? Number(m[1]) * (m[2] === 'billion' ? 1e9 : 1e6) : NaN; };
+  for (const ep of EPOCHS.filter((e) => e.inSim)) {
+    it(`${ep.id}: "${ep.when}" is within 10% of t(a=${ep.a!.toFixed(3)})`, () => {
+      const t = analyticTimeFlatLCDM(ep.a!, Om, OL) * hubbleGyr * 1e9;
+      expect(Math.abs(toYears(ep.when) / t - 1)).toBeLessThan(0.1);
+    });
+  }
+  it('dark-energy/matter equality ≈ 3.6 Gyr ago and acceleration onset ≈ 6 Gyr ago (as the "Today" card says)', () => {
+    const t0 = analyticTimeFlatLCDM(1, Om, OL) * hubbleGyr;
+    const aEq = Math.cbrt(Om / OL), aAcc = Math.cbrt(Om / (2 * OL));
+    expect(t0 - analyticTimeFlatLCDM(aEq, Om, OL) * hubbleGyr).toBeCloseTo(3.6, 0);
+    expect(Math.abs(t0 - analyticTimeFlatLCDM(aAcc, Om, OL) * hubbleGyr - 6)).toBeLessThan(0.4);
+  });
+});
