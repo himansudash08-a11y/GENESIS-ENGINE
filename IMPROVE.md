@@ -13,3 +13,7 @@ Friedmann + PM N-body, CDM/WDM/MOND, FoF + inspector, 3 missions, Great Silence,
 ## Rules applied
 Everything additive in `src/v2/`. Existing screens only change behind settings whose defaults reproduce current behaviour.
 New URL options use the query string (`?test=1`, `?class=…`, `?lang=hi`) — the `#` hash seed format is untouched.
+
+## Phase 7 regression pass (improve-v2)
+- `npm run build`: OK. `npm test`: 11 files, 87 tests, all pass.
+- `tests/regression.test.ts` was also run against untouched `main` code. The 4 seed-fingerprint tests pass with identical hashes on both branches; the 5th tests the new `w` option, which does not exist on main (expected failure). Old seed URLs reproduce the same universe.

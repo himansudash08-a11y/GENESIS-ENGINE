@@ -68,3 +68,4 @@
 - v2/P6: WebGPU is a validation-only compute check behind ?webgpu=1 (NGP deposit compared with a CPU reference). The simulation always runs on the CPU path, so the default path is unaffected. Untested on real WebGPU hardware here (headless has no WebGPU).
 - v2/P6: the Phase 6 screenshot showed the HUD Play label untranslated: a TreeWalker skips its root text node. Fixed; the one-retry screenshot budget was already used, so it is verified by reasoning plus build.
 - Owner asked to keep the app in English: language always defaults to English on load (saved Hindi choice ignored; Hindi only via Settings for that visit or ?lang=hi); 'more languages' extra dropped.
+- v2/P7: regression pass also runs the fingerprint tests against main's own code (git worktree); identical hashes on both branches.

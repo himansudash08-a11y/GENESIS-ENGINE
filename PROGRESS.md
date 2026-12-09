@@ -10,7 +10,7 @@
 - [x] Phase 4 game & learning (achievements, coach, daily, learn, classroom, script console + docs/SCENARIOS.md)
 - [x] Phase 5 content & sharing (museum 16, multiverse 4, WebM+GIF, music, PWA)
 - [x] Phase 6 reach (Hindi everywhere for labels + content, WebXR, perf panel, WebGPU check flag)
-- [ ] Phase 7 docs + regression + merge to main
+- [x] Phase 7 docs + regression + merge to main
 - [ ] Polish loops + extras
 
-NEXT STEP: Phase 7: README v2 section (every feature + approximation), SUMMARY.md, CHANGELOG.md, DEMO_SCRIPT_2MIN.md, WHAT_TO_TRY_FIRST.md; regression pass (build, tests, old seed fingerprints); then merge improve-v2 into main and push.
+NEXT STEP: merge improve-v2 into main and push; then polish loop 1 (visual beauty), polish loop 2 (scientific honesty audit), then extras: build-your-own-universe wizard, more museum presets (more languages dropped at the owner's request: app stays English).
